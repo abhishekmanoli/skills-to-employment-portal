@@ -305,9 +305,8 @@ export const StudentDashboard: React.FC = () => {
 
                     <div className="w-full bg-neutral-100 rounded-full h-1.5 overflow-hidden">
                       <div
-                        className={`h-full rounded-full transition-all duration-300 ${
-                          skill.verified ? 'bg-neutral-900' : 'bg-neutral-300'
-                        }`}
+                        className={`h-full rounded-full transition-all duration-300 ${skill.verified ? 'bg-neutral-900' : 'bg-neutral-300'
+                          }`}
                         style={{ width: `${skill.proficiency}%` }}
                       />
                     </div>
@@ -368,8 +367,8 @@ export const StudentDashboard: React.FC = () => {
                         app.status === 'Shortlisted'
                           ? 'success'
                           : app.status === 'Under Review'
-                          ? 'warning'
-                          : 'default'
+                            ? 'warning'
+                            : 'default'
                       }
                       size="xs"
                     >
