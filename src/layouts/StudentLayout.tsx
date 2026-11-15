@@ -1,0 +1,100 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  User,
+  GraduationCap,
+  Target,
+  Briefcase,
+  FileCheck,
+} from 'lucide-react';
+import { AppLayout } from '../components/layout/AppLayout';
+import { DevPersonaToolbar } from '../components/common/DevPersonaToolbar';
+import { useAuth } from '../context/AuthContext';
+import { studentService } from '../services/studentService';
+import { applicationService } from '../services/applicationService';
+
+export const StudentLayout: React.FC<{ children: React.ReactNode; pageTitle?: string }> = ({
+  children,
+  pageTitle = 'Student Portal',
+}) => {
+  const { currentUser, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const profile = studentService.getProfile();
+  const applications = applicationService.getApplicationsByStudent(profile.id);
+
+  const sections = [
+    {
+      title: 'Career & Readiness',
+      items: [
+        {
+          id: 'dashboard',
+          label: 'Dashboard',
+          path: '/student/dashboard',
+          icon: <LayoutDashboard className="w-4 h-4" />,
+        },
+        {
+          id: 'profile',
+          label: 'Profile & Resume',
+          path: '/student/profile',
+          icon: <User className="w-4 h-4" />,
+          badge: `${profile.profileCompletion}%`,
+          badgeVariant: profile.profileCompletion >= 80 ? ('success' as const) : ('warning' as const),
+        },
+        {
+          id: 'assessments',
+          label: 'Skill Assessments',
+          path: '/student/assessments',
+          icon: <GraduationCap className="w-4 h-4" />,
+        },
+        {
+          id: 'gap-analysis',
+          label: 'Skill Gap Analysis',
+          path: '/student/gap-analysis',
+          icon: <Target className="w-4 h-4" />,
+        },
+      ],
+    },
+    {
+      title: 'Employment',
+      items: [
+        {
+          id: 'jobs',
+          label: 'Job Discovery',
+          path: '/student/jobs',
+          icon: <Briefcase className="w-4 h-4" />,
+        },
+        {
+          id: 'applications',
+          label: 'My Applications',
+          path: '/student/applications',
+          icon: <FileCheck className="w-4 h-4" />,
+          badge: applications.length,
+          badgeVariant: 'default' as const,
+        },
+      ],
+    },
+  ];
+
+  return (
+    <>
+      <AppLayout
+        sections={sections}
+        portalRole="Student"
+        pageTitle={pageTitle}
+        userName={currentUser?.name || profile.fullName}
+        userEmail={currentUser?.email || profile.email}
+        userAvatar={profile.avatar}
+        notificationCount={2}
+        onLogout={async () => {
+          await logout();
+          navigate('/login');
+        }}
+      >
+        {children}
+      </AppLayout>
+      <DevPersonaToolbar currentRole="student" />
+    </>
+  );
+};
