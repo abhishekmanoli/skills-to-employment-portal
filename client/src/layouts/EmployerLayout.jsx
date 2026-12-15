@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { employerService } from '../services/employerService';
 import { jobService } from '../services/jobService';
 import { applicationService } from '../services/applicationService';
+import { DevPersonaToolbar } from '../components/common/DevPersonaToolbar';
 export const EmployerLayout = ({ children, pageTitle = 'Employer Workspace', }) => {
     const { currentUser, logout } = useAuth();
     const navigate = useNavigate();
@@ -59,5 +60,6 @@ export const EmployerLayout = ({ children, pageTitle = 'Employer Workspace', }) 
         }}>
         {children}
       </AppLayout>
+      <DevPersonaToolbar currentRole="employer"/>
     </>);
 };

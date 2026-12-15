@@ -4,6 +4,7 @@ import { LayoutDashboard, Users, ShieldCheck, Briefcase, PlayCircle, FileCheck, 
 import { adminApi } from '../services/adminService';
 import { AppLayout } from '../components/layout/AppLayout';
 import { useAuth } from '../context/AuthContext';
+import { DevPersonaToolbar } from '../components/common/DevPersonaToolbar';
 
 export const AdminLayout = ({ children, pageTitle = 'System Administration' }) => {
   const { currentUser, logout } = useAuth();
@@ -56,18 +57,21 @@ export const AdminLayout = ({ children, pageTitle = 'System Administration' }) =
   ];
 
   return (
-    <AppLayout
-      sections={sections}
-      portalRole="Admin"
-      pageTitle={pageTitle}
-      userName={currentUser?.name || 'Admin'}
-      userEmail={currentUser?.email || ''}
-      onLogout={async () => {
-        await logout();
-        navigate('/login');
-      }}
-    >
-      {children}
-    </AppLayout>
+    <>
+      <AppLayout
+        sections={sections}
+        portalRole="Admin"
+        pageTitle={pageTitle}
+        userName={currentUser?.name || 'Admin'}
+        userEmail={currentUser?.email || ''}
+        onLogout={async () => {
+          await logout();
+          navigate('/login');
+        }}
+      >
+        {children}
+      </AppLayout>
+      <DevPersonaToolbar currentRole="admin" />
+    </>
   );
 };

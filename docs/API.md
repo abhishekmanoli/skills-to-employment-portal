@@ -11,7 +11,7 @@ Base URL: `http://localhost:5000/api` · JSON bodies · auth header `Authorizati
 | POST | /auth/forgot-password, /auth/reset-password | public | Password reset |
 | GET | /bootstrap | any | All data the signed-in role needs (used by the React app) |
 | GET / PUT | /profile/me | student | Skills profile (completeness % computed server-side) |
-| POST | /profile/me/resume | student | Upload resume (`resume` field, PDF ≤ 2 MB) |
+| POST / GET | /profile/me/resume | student | Upload PDF resume (≤ 2 MB, `%PDF-` verified, Vercel Blob) / stream own resume |
 | PUT | /profile/me/saved-jobs/:jobId | student | Toggle bookmark |
 | GET | /trainings?skill=&mode=&location=&q= | public | Free trainings (cost = 0) |
 | GET | /trainings/:id | public | Training + stored YouTube videos |
@@ -29,6 +29,7 @@ Base URL: `http://localhost:5000/api` · JSON bodies · auth header `Authorizati
 | GET | /match/:vacancyId/learning | student | Gap for one vacancy + trainings + YouTube videos per skill |
 | POST | /referrals | student | Apply `{ vacancyId }` (409 if already applied) |
 | GET | /referrals/me | student | My referrals with `history[]` timeline |
+| GET | /referrals/:id/resume | owner employer / admin | Stream applicant's uploaded PDF resume (authenticated) |
 | PATCH | /referrals/:id/status | owner employer / admin | `{ status, notes }` → notifies seeker |
 | GET | /employer/applicants?vacancyId= | employer / admin | Applicants for my vacancies |
 | GET / PUT | /employers/me | employer | Organisation profile (cannot self-verify) |

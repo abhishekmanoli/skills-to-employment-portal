@@ -5,7 +5,7 @@ import { cn } from '../../utils/cn';
 import { NotificationsPanel } from '../common/NotificationsPanel';
 import { notificationService } from '../../services/miscServices';
 import { useDataChanged } from '../../context/AuthContext';
-export const AppLayout = ({ sections, portalRole = 'Student', pageTitle, breadcrumbs, userName, userEmail, userAvatar, notificationCount = 0, onLogout, children, contentClassName, }) => {
+export const AppLayout = ({ sections, portalRole = 'Student', pageTitle, breadcrumbs, userName, userEmail, userAvatar, notificationCount: _notificationCount = 0, onLogout, children, contentClassName, }) => {
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(false);
     const [notifOpen, setNotifOpen] = useState(false);

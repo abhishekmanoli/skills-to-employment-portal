@@ -7,10 +7,14 @@ const { sendEmail } = require('../services/notificationService');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const signToken = (user) =>
-  jwt.sign({ sub: String(user._id), role: user.role }, process.env.JWT_SECRET, {
+const signToken = (user) => {
+  if (!process.env.JWT_SECRET) {
+    throw new HttpError(500, 'Server authentication secret is not configured.');
+  }
+  return jwt.sign({ sub: String(user._id), role: user.role }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
+};
 
 /** Shape expected by the React `User` type (adds studentId / companyId links). */
 async function publicUser(user) {
@@ -91,7 +95,11 @@ const forgotPassword = asyncHandler(async (req, res) => {
     user.resetToken = crypto.createHash('sha256').update(token).digest('hex');
     user.resetTokenExpires = new Date(Date.now() + 30 * 60 * 1000);
     await user.save();
-    const link = `${process.env.CLIENT_ORIGIN || 'http://localhost:3000'}/reset-password?token=${token}`;
+    const primaryOrigin = (process.env.CLIENT_ORIGIN || 'http://localhost:3000')
+      .split(',')[0]
+      .trim()
+      .replace(/\/+$/, '');
+    const link = `${primaryOrigin}/reset-password?token=${token}`;
     await sendEmail(user.email, 'Reset your SkillBridge password', `Reset your password (valid 30 min): ${link}`);
   }
   res.json({ message: 'If that email is registered, a reset link has been sent.' });

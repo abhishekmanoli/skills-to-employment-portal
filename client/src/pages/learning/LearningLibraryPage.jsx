@@ -46,7 +46,6 @@ export const LearningLibraryPage = () => {
         .finally(() => setLoadingTopics(false));
     }, query ? 300 : 0);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCat, query]);
 
   const openTopic = async (topic, refresh = false) => {

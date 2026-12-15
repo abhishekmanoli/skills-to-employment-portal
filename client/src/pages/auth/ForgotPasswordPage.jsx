@@ -23,6 +23,9 @@ export const ForgotPasswordPage = () => {
             setSubmitted(true);
             success('Reset instructions sent.', 'Dispatched');
         }
+        catch (err) {
+            error(err.message || 'Could not send reset instructions.');
+        }
         finally {
             setIsLoading(false);
         }
