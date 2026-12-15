@@ -322,7 +322,7 @@ export const StudentDashboard = () => {
               <div className="flex items-start gap-2 pb-2 border-b border-neutral-100">
                 <Clock className="w-3.5 h-3.5 text-neutral-400 flex-shrink-0 mt-0.5"/>
                 <div>
-                  <p className="font-medium text-neutral-800">TechCorp shortlisted your application</p>
+                  <p className="font-medium text-neutral-800">Kaveri Tech shortlisted your application</p>
                   <p className="text-neutral-400 text-[10px]">2 days ago • Frontend Engineer</p>
                 </div>
               </div>

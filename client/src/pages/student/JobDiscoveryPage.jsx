@@ -1,3 +1,4 @@
+import { ImageOrInitials } from '../../components/common/ImageOrInitials';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Bookmark, BookmarkCheck, Building2, MapPin, Clock, Target, } from 'lucide-react';
@@ -113,7 +114,7 @@ export const JobDiscoveryPage = () => {
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <img src={job.companyLogo} alt={job.companyName} className="w-9 h-9 rounded-lg object-cover border border-neutral-200"/>
+                        <ImageOrInitials src={job.companyLogo} name={job.companyName} className="w-9 h-9 rounded-lg"/>
                         <div>
                           <p className="text-[11px] text-neutral-500 font-medium">
                             {job.companyName}

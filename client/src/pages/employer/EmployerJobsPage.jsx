@@ -138,7 +138,8 @@ export const EmployerJobsPage = () => {
                   <TableCell>
                     <Badge variant={job.status === 'active' ? 'success' : 'default'} size="xs" hasDot>
                       {job.status === 'active' ? 'Active' : 'Closed'}
-                    </Badge>
+                    </Badge>{' '}
+                    {job.verified ? (<Badge variant="brand" size="xs">Verified</Badge>) : job.verificationStatus === 'rejected' ? (<Badge variant="danger" size="xs" title={job.verificationNote}>Rejected</Badge>) : (<Badge variant="warning" size="xs">Awaiting admin</Badge>)}
                   </TableCell>
 
                   <TableCell className="text-right">

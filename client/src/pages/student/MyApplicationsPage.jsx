@@ -90,6 +90,15 @@ export const MyApplicationsPage = () => {
                     </span>
                   </div>
 
+                  {app.history?.length > 0 && (<ol className="flex flex-wrap items-center gap-1.5 mt-2" aria-label="Status timeline">
+                      {app.history.map((h, i) => (<li key={i} className="flex items-center gap-1.5">
+                          {i > 0 && <span className="w-4 h-px bg-neutral-300"/>}
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded border ${h.status === 'Rejected' ? 'border-red-200 bg-red-50 text-red-700' : h.status === 'Selected' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-neutral-200 bg-white text-neutral-700'}`}>
+                            {h.status} · {new Date(h.at).toLocaleDateString()}
+                          </span>
+                        </li>))}
+                    </ol>)}
+
                   {app.notes && (<div className="p-2.5 rounded-md bg-neutral-50 border border-neutral-200/60 text-xs text-neutral-600 flex items-start gap-2 mt-2">
                       <span className="font-medium text-neutral-900">Note:</span> {app.notes}
                     </div>)}

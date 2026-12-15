@@ -6,6 +6,7 @@ import { jobService } from '../../services/jobService';
 import { skillService } from '../../services/skillService';
 import { applicationService } from '../../services/applicationService';
 import { useToast } from '../../components/ui/Toast';
+import { SkillGapVideos } from '../../components/common/SkillGapVideos';
 import { Button } from '../../components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
@@ -169,6 +170,11 @@ export const SkillGapAnalysisPage = () => {
                   </div>))}
               </CardContent>
             </Card>
+          </div>
+
+          {/* YouTube lessons for each missing / weak skill */}
+          <div className="lg:col-span-12">
+            <SkillGapVideos vacancyId={selectedJob.id}/>
           </div>
         </div>) : null}
     </div>);

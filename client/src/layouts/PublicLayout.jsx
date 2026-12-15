@@ -45,6 +45,9 @@ export const PublicLayout = ({ children }) => {
         }}>
               Gap Analysis
             </a>
+            <Link to="/learn" className="hover:text-neutral-900 transition-colors">
+              Free Learning
+            </Link>
             <Link to="/design-system" className="px-2.5 py-1 rounded-md bg-neutral-100 text-neutral-600 hover:text-neutral-900 transition-colors">
               Design System
             </Link>

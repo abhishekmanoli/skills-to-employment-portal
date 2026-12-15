@@ -1,3 +1,4 @@
+import { ImageOrInitials } from '../../components/common/ImageOrInitials';
 import React, { useState } from 'react';
 import { Save, Globe, MapPin } from 'lucide-react';
 import { employerService } from '../../services/employerService';
@@ -19,7 +20,7 @@ export const CompanyProfilePage = () => {
       {/* Header */}
       <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <img src={profile.logo} alt={profile.companyName} className="w-12 h-12 rounded-lg object-cover border border-neutral-200"/>
+          <ImageOrInitials src={profile.logo} name={profile.companyName} className="w-12 h-12 rounded-lg"/>
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-lg sm:text-xl font-semibold text-neutral-900">

@@ -1,14 +1,15 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, User, GraduationCap, Target, Briefcase, FileCheck, } from 'lucide-react';
+import { LayoutDashboard, User, GraduationCap, Target, Briefcase, FileCheck, PlayCircle, MapPin, } from 'lucide-react';
+import { useDataChanged } from '../context/AuthContext';
 import { AppLayout } from '../components/layout/AppLayout';
-import { DevPersonaToolbar } from '../components/common/DevPersonaToolbar';
 import { useAuth } from '../context/AuthContext';
 import { studentService } from '../services/studentService';
 import { applicationService } from '../services/applicationService';
 export const StudentLayout = ({ children, pageTitle = 'Student Portal', }) => {
     const { currentUser, logout } = useAuth();
     const navigate = useNavigate();
+    useDataChanged();
     const profile = studentService.getProfile();
     const applications = applicationService.getApplicationsByStudent(profile.id);
     const sections = [
@@ -62,6 +63,29 @@ export const StudentLayout = ({ children, pageTitle = 'Student Portal', }) => {
                 },
             ],
         },
+        {
+            title: 'Learn & Get Support',
+            items: [
+                {
+                    id: 'trainings',
+                    label: 'Free Training',
+                    path: '/student/trainings',
+                    icon: <GraduationCap className="w-4 h-4"/>,
+                },
+                {
+                    id: 'learn',
+                    label: 'Learning Library',
+                    path: '/student/learn',
+                    icon: <PlayCircle className="w-4 h-4"/>,
+                },
+                {
+                    id: 'services',
+                    label: 'Support Centres',
+                    path: '/student/services',
+                    icon: <MapPin className="w-4 h-4"/>,
+                },
+            ],
+        },
     ];
     return (<>
       <AppLayout sections={sections} portalRole="Student" pageTitle={pageTitle} userName={currentUser?.name || profile.fullName} userEmail={currentUser?.email || profile.email} userAvatar={profile.avatar} notificationCount={2} onLogout={async () => {
@@ -70,6 +94,5 @@ export const StudentLayout = ({ children, pageTitle = 'Student Portal', }) => {
         }}>
         {children}
       </AppLayout>
-      <DevPersonaToolbar currentRole="student"/>
     </>);
 };

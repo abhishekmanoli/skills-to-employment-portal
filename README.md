@@ -32,8 +32,8 @@ SkillBridge connects students with employers through **verified skills**. Studen
 | Layer    | Technology |
 |----------|------------|
 | Frontend | React 18 (JavaScript/JSX), Vite 6, React Router 6, Tailwind CSS 3, Recharts, Lucide icons |
-| Backend  | Node.js, Express 4 |
-| Database | MySQL 8 (`mysql2` driver) |
+| Backend  | Node.js, Express 4, JWT, bcrypt, Multer, Nodemailer |
+| Database | MongoDB Atlas + Mongoose 8 |
 | Hosting  | Vercel (frontend) |
 
 ---
@@ -55,21 +55,22 @@ skills-to-employment-portal/
 │       ├── components/     # ui/ (Button, Card, Modal…), layout/, common/
 │       ├── context/        # AuthContext (logged-in user and role)
 │       ├── services/       # auth, job, student, employer, skill, application services
-│       ├── data/           # mockData.js – demo data
-│       ├── styles/         # Tailwind entry CSS
+││       ├── styles/         # Tailwind entry CSS
 │       └── utils/
-├── server/                 # Express REST API
-│   ├── .env.example
+├── server/                 # Express REST API (MVC) + MongoDB
+│   ├── .env.example        # copy to .env and fill in MONGO_URI, JWT_SECRET
+│   ├── tests/api.test.js   # TC01–TC12 from the report (node:test + supertest)
 │   └── src/
-│       ├── index.js        # App entry, mounts /api routes
-│       ├── config/db.js    # MySQL connection pool
-│       ├── routes/
-│       ├── controllers/
-│       └── middleware/
-├── db/
-│   ├── migrations/         # 001_init.sql – schema
-│   └── seeds/              # 001_seed.sql – sample data
-├── docs/                   # API.md and project documentation
+│       ├── server.js       # entry point (connects to MongoDB, starts Express)
+│       ├── app.js          # middleware: helmet, cors, NoSQL-injection guard, errors
+│       ├── config/db.js    # Mongoose connection
+│       ├── models/         # users, profiles, employers, vacancies, trainings, enrollments,
+│       │                   # referrals, supportservices, notifications, assessments, learningtopics
+│       ├── routes/         # all /api routes (report §6.6)
+│       ├── controllers/    # auth, profile, vacancy, match, referral, training, learning, misc
+│       ├── services/       # matchService (FR5), youtubeService, notificationService
+│       └── seed/           # seed.js, fetchVideos.js, parseTopics.js, data/
+├── docs/API.md             # API reference
 └── package.json            # Root helper scripts
 ```
 
@@ -78,103 +79,104 @@ skills-to-employment-portal/
 ## Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) 18 or newer
-- [MySQL](https://dev.mysql.com/downloads/) 8 (only needed for the backend)
+- [Node.js](https://nodejs.org/) 20 or newer
+- A [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (free tier is fine)
 
-### 1. Clone and install
+### 1. Install
 
 ```bash
-git clone https://github.com/abhishekmanoli/skills-to-employment-portal.git
-cd skills-to-employment-portal
 npm run install:all
 ```
 
-### 2. Run the frontend
+### 2. Configure the backend
+
+Copy `server/.env.example` to `server/.env` and set:
+
+- `MONGO_URI` – your Atlas connection string. **URL-encode special characters in the password** (`$` → `%24`, `@` → `%40`).
+- `JWT_SECRET` – any long random string.
+- Optional: `YOUTUBE_API_KEY` (YouTube Data API v3). Without it the server reads public YouTube search results.
+- Optional: `SMTP_*` for email notifications (in-app notifications always work).
+
+In Atlas → *Network Access*, allow your IP address.
+
+### 3. Seed the database
 
 ```bash
-npm run dev:client
+npm run seed --prefix server      # demo users, vacancies, trainings, support centres, assessments, 381 learning topics
+npm run videos --prefix server    # fetch YouTube videos for every topic and STORE the links in MongoDB (~10 min)
 ```
 
-Open **http://localhost:3000**. The frontend works on its own, using the demo data in `client/src/data/mockData.js`.
+Videos are also fetched on demand: the first time anyone opens a topic, the server searches YouTube and saves the links.
 
-### 3. Set up the database (optional, for the backend)
+### 4. Run
 
 ```bash
-mysql -u root -p < db/migrations/001_init.sql
-mysql -u root -p < db/seeds/001_seed.sql
+npm run dev:server   # http://localhost:5000/api
+npm run dev:client   # http://localhost:3000  (proxies /api to the server)
 ```
 
-### 4. Run the backend (optional)
-
-Copy `server/.env.example` to `server/.env`, fill in your MySQL credentials, then run:
+### 5. Test
 
 ```bash
-npm run dev:server
+npm test --prefix server   # runs TC01–TC12 against a separate skillbridge_test database
 ```
-
-The API runs on **http://localhost:5000**. Check it with http://localhost:5000/api/health.
 
 ---
 
 ## Demo Accounts
 
-Log in with any of these emails (any password works in demo mode):
+Password for all: **`SkillBridge2026!`**
 
-| Role     | Email |
-|----------|-------|
-| Student  | `alex.morgan@university.edu` |
-| Employer | `sarah.jenkins@techcorp.io` |
-| Admin    | `admin@skillbridge.edu` |
+| Role     | Name | Email |
+|----------|------|-------|
+| Student  | Aarav Sharma | `aarav.sharma@example.com` |
+| Student  | Priya Patil | `priya.patil@example.com` |
+| Student  | Rohan Desai | `rohan.desai@example.com` |
+| Student  | Sneha Kulkarni | `sneha.kulkarni@example.com` |
+| Student  | Vikram Naik | `vikram.naik@example.com` |
+| Employer | Ananya Iyer — Kaveri Tech Solutions (verified) | `ananya.iyer@kaveritech.example` |
+| Employer | Ravi Kulkarni — Udyog Setu Foundation (NGO, unverified) | `ravi.kulkarni@udyogsetu.example` |
+| Employer | Meera Joshi — Sahyadri Agro Foods (unverified) | `meera.joshi@sahyadriagro.example` |
+| Admin    | Rajesh Hiremath | `admin@skillbridge.example` |
 
-After logging in, use the **persona toolbar** to switch between roles.
+### Admin portal
 
----
-
-## Scripts
-
-Run these from the project root:
-
-| Command              | What it does |
-|----------------------|--------------|
-| `npm run install:all`| Install client and server dependencies |
-| `npm run dev:client` | Start the React dev server (port 3000) |
-| `npm run dev:server` | Start the Express API with auto-reload (port 5000) |
-| `npm run build`      | Production build of the client into `client/dist` |
-
----
-
-## API
-
-See [docs/API.md](docs/API.md).
-
-| Method | Route           | Description                    |
-|--------|-----------------|--------------------------------|
-| GET    | `/api/health`   | Health check                   |
-| GET    | `/api/jobs`     | List active jobs               |
-| GET    | `/api/jobs/:id` | One job with its required skills |
+| Page | What the admin does |
+|------|---------------------|
+| `/admin/dashboard` | Platform numbers, referral pipeline, sign-ups, most demanded skills and most common skill gaps |
+| `/admin/vacancies` | Approve / reject vacancies (with reason) — only approved ones reach seekers (UC11) |
+| `/admin/employers` | Verify, decline or revoke employers and NGOs |
+| `/admin/users` | Search users, deactivate / reactivate accounts |
+| `/admin/referrals` | All applications with status timeline; correct a status |
+| `/admin/trainings` | Add, edit, deactivate free trainings (UC12) |
+| `/admin/services` | Add, edit, remove support centres shown on the map |
+| `/admin/learn` | Video coverage per category, fetch missing videos, re-search or pin exact YouTube links |
 
 ---
 
-## Database Schema
+## Main features → report mapping
 
-`users` · `student_profiles` · `student_skills` · `education` · `employer_profiles` · `jobs` · `job_skills` · `applications`
-
-Full definitions are in [db/migrations/001_init.sql](db/migrations/001_init.sql).
+| Report | Where |
+|--------|-------|
+| FR1 JWT auth, bcrypt, 3 roles | `/api/auth/*`, protected React routes |
+| FR2 Skills profile, resume PDF ≤ 2 MB, completeness % | Profile page, `/api/profile/me` |
+| FR3 Free training catalogue + enroll + progress | *Free Training* page, `/api/trainings` |
+| FR4 Admin-verified vacancies | Employer posts → admin approves in *System Administration* |
+| FR5 Match score = matched ÷ required × 100, missing skills, suggested training | `/api/match`, Job Discovery, Skill Gap Analysis |
+| FR6 Referral tracking with status timeline | *My Applications*, `/api/referrals` |
+| FR7 Support services on a map (2dsphere, 10 km) | *Support Centres* page (Leaflet + OpenStreetMap) |
+| FR8 In-app + email notifications | Bell icon, `/api/notifications/me` |
+| FR9 Admin dashboard: verification queue, statistics | `/admin/dashboard` |
+| Learning Library (youth-employability topics) | *Learning Library* page — embedded YouTube videos stored in MongoDB |
+| Future scope: skill extraction from resumes | *Profile → Resume → Read my resume (OCR)* (pdf.js + Tesseract.js, in the browser) |
 
 ---
 
 ## Deployment
 
-The frontend deploys to **Vercel**. In your Vercel project settings, set **Root Directory** to `client`. `client/vercel.json` already rewrites every route to `index.html`, so React Router routes keep working when a page is refreshed.
-
----
-
-## Roadmap
-
-- [ ] Connect the client services to the Express API instead of mock data
-- [ ] Authentication API (register/login with hashed passwords and JWT)
-- [ ] API endpoints for students, applications and assessments
-- [ ] Resume upload
+- **Frontend → Vercel**: Root Directory `client`, env `VITE_API_URL=https://<your-render-app>.onrender.com/api`.
+- **Backend → Render**: Root Directory `server`, start command `npm start`, env vars from `.env.example` (`CLIENT_ORIGIN` = your Vercel URL).
+- **Database → MongoDB Atlas**.
 
 ---
 
