@@ -1,6 +1,8 @@
+import { ImageOrInitials } from '../../components/common/ImageOrInitials';
 import React, { useState } from 'react';
 import { Save, Plus, Trash2, Upload, GraduationCap, FileText, Award, ExternalLink, Code2, Sparkles, } from 'lucide-react';
 import { studentService } from '../../services/studentService';
+import { ResumeScanner } from '../../components/common/ResumeScanner';
 import { useToast } from '../../components/ui/Toast';
 import { Button } from '../../components/ui/Button';
 import { Input, Textarea, Select } from '../../components/ui/Input';
@@ -9,7 +11,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Modal, ModalFooter } from '../../components/ui/Modal';
 import { Tabs } from '../../components/ui/Tabs';
 export const StudentProfilePage = () => {
-    const { success, info } = useToast();
+    const { success, info, error } = useToast();
     const [profile, setProfile] = useState(() => studentService.getProfile());
     const [activeTab, setActiveTab] = useState('personal');
     // New Skill Modal
@@ -43,6 +45,15 @@ export const StudentProfilePage = () => {
         setNewSkillName('');
         success(`Added skill: ${newSkillName}`);
     };
+    // Skills detected by the OCR resume reader
+    const handleAddScannedSkills = (skills) => {
+        let updated = profile;
+        skills.forEach((s) => {
+            updated = studentService.addSkill({ name: s.name, category: s.category, proficiency: 50, verified: false });
+        });
+        setProfile(updated);
+        success(`Added ${skills.length} skill${skills.length === 1 ? '' : 's'} from your resume. Take an assessment to verify them.`, 'Skills added');
+    };
     const handleRemoveSkill = (skillId) => {
         const updated = studentService.removeSkill(skillId);
         setProfile(updated);
@@ -71,21 +82,26 @@ export const StudentProfilePage = () => {
         setProfile(updated);
         info('Project removed.');
     };
-    const handleSimulateResumeUpload = (e) => {
+    // FR2 / TC08: real upload to the API — PDF only, max 2 MB
+    const handleSimulateResumeUpload = async (e) => {
         const file = e.target.files?.[0];
-        if (file) {
-            const updated = studentService.updateProfile({
-                resumeName: file.name,
-            });
+        e.target.value = '';
+        if (!file)
+            return;
+        try {
+            const updated = await studentService.uploadResume(file);
             setProfile(updated);
             success(`Uploaded: ${file.name}`, 'Resume Saved');
+        }
+        catch (err) {
+            error(err.message || 'Upload a PDF under 2 MB.');
         }
     };
     return (<div className="space-y-6 pb-12">
       {/* Profile Header Card */}
       <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <img src={profile.avatar} alt={profile.fullName} className="w-14 h-14 rounded-xl object-cover border border-neutral-200"/>
+          <ImageOrInitials src={profile.avatar} name={profile.fullName} className="w-14 h-14 rounded-xl"/>
 
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
@@ -288,20 +304,20 @@ export const StudentProfilePage = () => {
               <Upload className="w-5 h-5 text-neutral-400 mx-auto"/>
               <div>
                 <p className="text-xs font-medium text-neutral-800">
-                  Upload PDF or DOCX Resume
+                  Upload PDF Resume
                 </p>
                 <p className="text-[11px] text-neutral-400">
-                  Max file size: 5MB
+                  Max file size: 2 MB
                 </p>
               </div>
 
-              <label className="inline-block cursor-pointer pt-1">
-                <Button variant="secondary" size="xs" type="button">
-                  Select File
-                </Button>
-                <input type="file" accept=".pdf,.doc,.docx" onChange={handleSimulateResumeUpload} className="hidden"/>
+              <label className="inline-flex items-center px-2.5 py-1 mt-1 rounded-lg border border-neutral-200 bg-white text-xs font-medium cursor-pointer hover:bg-neutral-50">
+                Select File
+                <input type="file" accept="application/pdf,.pdf" onChange={handleSimulateResumeUpload} className="hidden"/>
               </label>
             </div>
+
+            <ResumeScanner profile={profile} onAddSkills={handleAddScannedSkills}/>
 
             {profile.resumeName && (<div className="p-3 rounded-lg border border-neutral-200 bg-white flex items-center justify-between">
                 <div className="flex items-center gap-2.5">

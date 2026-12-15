@@ -2,7 +2,6 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Briefcase, Users, Building2, } from 'lucide-react';
 import { AppLayout } from '../components/layout/AppLayout';
-import { DevPersonaToolbar } from '../components/common/DevPersonaToolbar';
 import { useAuth } from '../context/AuthContext';
 import { employerService } from '../services/employerService';
 import { jobService } from '../services/jobService';
@@ -54,12 +53,11 @@ export const EmployerLayout = ({ children, pageTitle = 'Employer Workspace', }) 
         },
     ];
     return (<>
-      <AppLayout sections={sections} portalRole="Employer" pageTitle={pageTitle} userName={currentUser?.name || 'Sarah Jenkins'} userEmail={currentUser?.email || 'sarah.jenkins@techcorp.io'} userAvatar={profile.logo} notificationCount={3} onLogout={async () => {
+      <AppLayout sections={sections} portalRole="Employer" pageTitle={pageTitle} userName={currentUser?.name || 'Ananya Iyer'} userEmail={currentUser?.email || 'ananya.iyer@kaveritech.example'} userAvatar={profile.logo} notificationCount={3} onLogout={async () => {
             await logout();
             navigate('/login');
         }}>
         {children}
       </AppLayout>
-      <DevPersonaToolbar currentRole="employer"/>
     </>);
 };

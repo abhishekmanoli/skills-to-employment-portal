@@ -86,11 +86,11 @@ export const RegisterPage = () => {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-3.5">
-            <Input label={role === 'student' ? 'Full Name' : 'Contact Name'} placeholder="e.g. Alex Morgan" value={name} onChange={(e) => setName(e.target.value)} required/>
+            <Input label={role === 'student' ? 'Full Name' : 'Contact Name'} placeholder="e.g. Aarav Sharma" value={name} onChange={(e) => setName(e.target.value)} required/>
 
-            {role === 'employer' && (<Input label="Company Name" placeholder="e.g. TechCorp Solutions" value={companyName} onChange={(e) => setCompanyName(e.target.value)} required/>)}
+            {role === 'employer' && (<Input label="Company Name" placeholder="e.g. Kaveri Tech Solutions" value={companyName} onChange={(e) => setCompanyName(e.target.value)} required/>)}
 
-            <Input label="Email Address" type="email" placeholder={role === 'student' ? 'alex.morgan@university.edu' : 'recruiter@company.com'} value={email} onChange={(e) => setEmail(e.target.value)} required/>
+            <Input label="Email Address" type="email" placeholder={role === 'student' ? 'aarav.sharma@example.com' : 'recruiter@company.com'} value={email} onChange={(e) => setEmail(e.target.value)} required/>
 
             <Input label="Password" type="password" placeholder="At least 6 characters" value={password} onChange={(e) => setPassword(e.target.value)} required/>
 

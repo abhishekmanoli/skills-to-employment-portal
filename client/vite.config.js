@@ -16,6 +16,11 @@ export default defineConfig({
   server: {
     port: 3000,
     host: true,
+    // Forward API calls to the Express backend during development
+    proxy: {
+      '/api': 'http://localhost:5000',
+      '/uploads': 'http://localhost:5000',
+    },
   },
 });
 

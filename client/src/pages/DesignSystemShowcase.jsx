@@ -24,7 +24,7 @@ export const DesignSystemShowcase = () => {
         },
         {
             id: '2',
-            name: 'Marcus Vance',
+            name: 'Rajesh Hiremath',
             role: 'Data Analyst & ML',
             matchScore: 88,
             skills: ['Python', 'SQL', 'FastAPI'],
@@ -176,7 +176,7 @@ export const DesignSystemShowcase = () => {
                   <CardTitle>Inputs</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <Input label="Full Name" placeholder="e.g. Alex Morgan" value={inputValue} onChange={(e) => {
+                  <Input label="Full Name" placeholder="e.g. Aarav Sharma" value={inputValue} onChange={(e) => {
                 setInputValue(e.target.value);
                 if (e.target.value.length > 0 && e.target.value.length < 3) {
                     setInputError('Min 3 characters required');

@@ -1,63 +1,73 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, ShieldCheck, Briefcase, BarChart3, } from 'lucide-react';
+import { LayoutDashboard, Users, ShieldCheck, Briefcase, PlayCircle, FileCheck, GraduationCap, MapPin } from 'lucide-react';
+import { adminApi } from '../services/adminService';
 import { AppLayout } from '../components/layout/AppLayout';
-import { DevPersonaToolbar } from '../components/common/DevPersonaToolbar';
 import { useAuth } from '../context/AuthContext';
-export const AdminLayout = ({ children, pageTitle = 'System Administration', }) => {
-    const { currentUser, logout } = useAuth();
-    const navigate = useNavigate();
-    const sections = [
-        {
-            title: 'Platform Overview',
-            items: [
-                {
-                    id: 'dashboard',
-                    label: 'Admin Overview',
-                    path: '/admin/dashboard',
-                    icon: <LayoutDashboard className="w-4 h-4"/>,
-                },
-                {
-                    id: 'analytics',
-                    label: 'Platform Analytics',
-                    path: '/admin/dashboard#analytics',
-                    icon: <BarChart3 className="w-4 h-4"/>,
-                },
-            ],
-        },
-        {
-            title: 'Governance',
-            items: [
-                {
-                    id: 'users',
-                    label: 'User Management',
-                    path: '/admin/dashboard#users',
-                    icon: <Users className="w-4 h-4"/>,
-                },
-                {
-                    id: 'employers',
-                    label: 'Employer Verifications',
-                    path: '/admin/dashboard#verifications',
-                    icon: <ShieldCheck className="w-4 h-4"/>,
-                    badge: '1 Pending',
-                    badgeVariant: 'warning',
-                },
-                {
-                    id: 'jobs',
-                    label: 'Job Postings Audit',
-                    path: '/admin/dashboard#jobs',
-                    icon: <Briefcase className="w-4 h-4"/>,
-                },
-            ],
-        },
-    ];
-    return (<>
-      <AppLayout sections={sections} portalRole="Admin" pageTitle={pageTitle} userName={currentUser?.name || 'Marcus Vance'} userEmail={currentUser?.email || 'admin@skillbridge.edu'} notificationCount={1} onLogout={async () => {
-            await logout();
-            navigate('/login');
-        }}>
-        {children}
-      </AppLayout>
-      <DevPersonaToolbar currentRole="admin"/>
-    </>);
+
+export const AdminLayout = ({ children, pageTitle = 'System Administration' }) => {
+  const { currentUser, logout } = useAuth();
+  const navigate = useNavigate();
+  const [pending, setPending] = useState({ vacancies: 0, employers: 0 });
+
+  // Sidebar badges come from the server so they are never stale
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      Promise.all([adminApi.stats(), adminApi.employers()])
+        .then(([s, emps]) => alive && setPending({ vacancies: s.pendingVacancies || 0, employers: emps.filter((e) => !e.verified).length }))
+        .catch(() => {});
+    load();
+    window.addEventListener('skillbridge:admin-changed', load);
+    return () => {
+      alive = false;
+      window.removeEventListener('skillbridge:admin-changed', load);
+    };
+  }, [pageTitle]);
+
+  const icon = (I) => <I className="w-4 h-4" />;
+  const sections = [
+    {
+      title: 'Platform Overview',
+      items: [{ id: 'dashboard', label: 'Admin Overview', path: '/admin/dashboard', icon: icon(LayoutDashboard) }],
+    },
+    {
+      title: 'Verification',
+      items: [
+        { id: 'vacancies', label: 'Vacancy Verification', path: '/admin/vacancies', icon: icon(Briefcase), badge: pending.vacancies || undefined, badgeVariant: 'warning' },
+        { id: 'employers', label: 'Employers & NGOs', path: '/admin/employers', icon: icon(ShieldCheck), badge: pending.employers || undefined, badgeVariant: 'warning' },
+      ],
+    },
+    {
+      title: 'People',
+      items: [
+        { id: 'users', label: 'User Management', path: '/admin/users', icon: icon(Users) },
+        { id: 'referrals', label: 'Referrals', path: '/admin/referrals', icon: icon(FileCheck) },
+      ],
+    },
+    {
+      title: 'Content',
+      items: [
+        { id: 'trainings', label: 'Free Trainings', path: '/admin/trainings', icon: icon(GraduationCap) },
+        { id: 'services', label: 'Support Services', path: '/admin/services', icon: icon(MapPin) },
+        { id: 'learn', label: 'Learning Library', path: '/admin/learn', icon: icon(PlayCircle) },
+      ],
+    },
+  ];
+
+  return (
+    <AppLayout
+      sections={sections}
+      portalRole="Admin"
+      pageTitle={pageTitle}
+      userName={currentUser?.name || 'Admin'}
+      userEmail={currentUser?.email || ''}
+      onLogout={async () => {
+        await logout();
+        navigate('/login');
+      }}
+    >
+      {children}
+    </AppLayout>
+  );
 };

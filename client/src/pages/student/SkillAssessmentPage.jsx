@@ -26,10 +26,17 @@ export const SkillAssessmentPage = () => {
     const handleSelectOption = (qId, optionIndex) => {
         setSelectedAnswers((prev) => ({ ...prev, [qId]: optionIndex }));
     };
-    const handleSubmitQuiz = () => {
+    const handleSubmitQuiz = async () => {
         if (!activeAssessment)
             return;
-        const res = skillService.submitAssessment(activeAssessment.id, selectedAnswers, profile.id);
+        let res;
+        try {
+            res = await skillService.submitAssessment(activeAssessment.id, selectedAnswers);
+        }
+        catch (e) {
+            error(e.message || 'Could not submit the assessment. Try again.');
+            return;
+        }
         if (res) {
             setQuizCompletedResult(res);
             setHistory(skillService.getAssessmentResults(profile.id));

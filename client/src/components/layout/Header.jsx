@@ -2,7 +2,7 @@ import React from 'react';
 import { Menu, Bell, Search, User, Settings, LogOut, ExternalLink } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import { Dropdown } from '../ui/Dropdown';
-export const Header = ({ pageTitle, breadcrumbs, userName = 'Alex Morgan', userRole = 'Student', userAvatar, onMobileMenuToggle, notificationCount = 0, onSearchChange, searchPlaceholder = 'Search skills, jobs, applications...', onNotificationClick, onLogout, }) => {
+export const Header = ({ pageTitle, breadcrumbs, userName = 'Aarav Sharma', userRole = 'Student', userAvatar, onMobileMenuToggle, notificationCount = 0, onSearchChange, searchPlaceholder = 'Search skills, jobs, applications...', onNotificationClick, onLogout, }) => {
     const userMenuItems = [
         {
             id: 'profile',

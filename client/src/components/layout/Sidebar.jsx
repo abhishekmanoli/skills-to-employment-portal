@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, LogOut, X, Compass, } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { Avatar } from '../ui/Avatar';
 import { Badge } from '../ui/Badge';
-export const Sidebar = ({ sections, portalRole = 'Student', userName = 'Alex Morgan', userEmail = 'alex.morgan@university.edu', userAvatar, onLogout, mobileOpen = false, onMobileClose, collapsed: externalCollapsed, onToggleCollapse: externalToggleCollapse, }) => {
+export const Sidebar = ({ sections, portalRole = 'Student', userName = 'Aarav Sharma', userEmail = 'aarav.sharma@example.com', userAvatar, onLogout, mobileOpen = false, onMobileClose, collapsed: externalCollapsed, onToggleCollapse: externalToggleCollapse, }) => {
     const [internalCollapsed, setInternalCollapsed] = useState(false);
     const isCollapsed = externalCollapsed !== undefined ? externalCollapsed : internalCollapsed;
     const toggleCollapse = externalToggleCollapse || (() => setInternalCollapsed(!internalCollapsed));

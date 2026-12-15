@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Compass, ArrowRight, ShieldCheck, UserCheck, Briefcase } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { DEMO_PASSWORD } from '../../services/authService';
 import { useToast } from '../../components/ui/Toast';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -11,19 +12,19 @@ export const LoginPage = () => {
     const { success, error } = useToast();
     const navigate = useNavigate();
     const [role, setRole] = useState('student');
-    const [email, setEmail] = useState('alex.morgan@university.edu');
+    const [email, setEmail] = useState('aarav.sharma@example.com');
     const [password, setPassword] = useState('SkillBridge2026!');
     const [isLoading, setIsLoading] = useState(false);
     const handleRoleSelect = (selectedRole) => {
         setRole(selectedRole);
         if (selectedRole === 'student') {
-            setEmail('alex.morgan@university.edu');
+            setEmail('aarav.sharma@example.com');
         }
         else if (selectedRole === 'employer') {
-            setEmail('sarah.jenkins@techcorp.io');
+            setEmail('ananya.iyer@kaveritech.example');
         }
         else {
-            setEmail('admin@skillbridge.edu');
+            setEmail('admin@skillbridge.example');
         }
     };
     const handleSubmit = async (e) => {
@@ -44,7 +45,7 @@ export const LoginPage = () => {
                 navigate('/admin/dashboard');
         }
         catch (err) {
-            error('Authentication failed.');
+            error(err.message || 'Authentication failed.');
         }
         finally {
             setIsLoading(false);
@@ -55,11 +56,11 @@ export const LoginPage = () => {
         setIsLoading(true);
         try {
             const demoEmail = demoRole === 'student'
-                ? 'alex.morgan@university.edu'
+                ? 'aarav.sharma@example.com'
                 : demoRole === 'employer'
-                    ? 'sarah.jenkins@techcorp.io'
-                    : 'admin@skillbridge.edu';
-            const user = await login({ email: demoEmail, role: demoRole });
+                    ? 'ananya.iyer@kaveritech.example'
+                    : 'admin@skillbridge.example';
+            const user = await login({ email: demoEmail, password: DEMO_PASSWORD, role: demoRole });
             success(`Logged in as ${user.name} (${user.role.toUpperCase()})`);
             if (demoRole === 'student')
                 navigate('/student/dashboard');
@@ -67,6 +68,9 @@ export const LoginPage = () => {
                 navigate('/employer/dashboard');
             else
                 navigate('/admin/dashboard');
+        }
+        catch (err) {
+            error(err.message || 'Demo login failed. Is the backend running and seeded?');
         }
         finally {
             setIsLoading(false);

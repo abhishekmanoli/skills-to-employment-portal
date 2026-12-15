@@ -1,0 +1,534 @@
+YOUTH EMPLOYABILITY & LIFE-READINESS KNOWLEDGE CHECKLIST A wide-ranging
+learning map for students, freshers and young professionals Version:
+December 2026
+
+PURPOSE This document is a broad map of subjects that can help a young
+person become employable, adaptable, financially aware, socially capable
+and prepared for adult life. No one needs to master every topic. Build
+strong foundations, then specialize according to career goals and
+interests.
+
+HOW TO USE THIS MAP 1. Learn the foundations that apply to almost every
+career. 2. Choose one primary career track and one complementary skill
+area. 3. Build projects, practical experience and evidence of your
+skills. 4. Revisit the list every 6-12 months as technology and job
+markets change. 5. For each topic, aim to understand it, practise it,
+and be able to explain or demonstrate it.
+
+============================================================ 1.
+FOUNDATIONAL LITERACY AND THINKING
+============================================================ - Reading
+comprehension: articles, reports, manuals, contracts and instructions -
+Writing clearly: grammar, spelling, punctuation, structure and editing -
+Vocabulary, summarising, note-taking and active listening - Numeracy:
+arithmetic, percentages, ratios, averages and estimation - Units,
+measurements, conversions and interpreting quantities - Critical
+thinking: claims, evidence, assumptions and conclusions - Logical
+reasoning, pattern recognition and analytical thinking - Problem-solving
+frameworks and root-cause analysis - Decision-making under uncertainty -
+Systems thinking: understanding how parts affect a whole - Creativity,
+ideation and design thinking - Research skills: search strategies,
+source evaluation and fact-checking - Information literacy and
+identifying misinformation - Learning how to learn: deliberate practice,
+feedback and reflection - Memory techniques, revision and knowledge
+organisation
+
+2.  COMMUNICATION AND LANGUAGE
+
+-   Professional spoken communication
+-   Clear written communication
+-   Email, messaging and workplace etiquette
+-   Meetings: agendas, participation, minutes and follow-ups
+-   Presentations and public speaking
+-   Storytelling and explaining complex ideas simply
+-   Persuasion, negotiation and influencing ethically
+-   Asking good questions and clarifying requirements
+-   Giving and receiving feedback
+-   Conflict resolution and difficult conversations
+-   Interview communication and self-introduction
+-   Listening, empathy and cross-cultural communication
+-   English for professional settings
+-   Additional languages relevant to location or career
+-   Technical writing, documentation and report writing
+
+3.  DIGITAL AND COMPUTER LITERACY
+
+-   Computer hardware basics and operating systems
+-   Windows, Linux and macOS fundamentals
+-   File and folder management, backups and compression
+-   Keyboard skills, shortcuts and efficient computer use
+-   Browsers, search engines and evaluating online sources
+-   Word processing and document formatting
+-   Spreadsheets: formulas, sorting, filtering, charts and pivot tables
+-   Presentations and visual communication
+-   PDFs, forms, scanning and digital signatures
+-   Cloud storage, sharing and collaboration
+-   Video conferencing and remote-work tools
+-   Password managers and multi-factor authentication
+-   Privacy settings, permissions and digital footprints
+-   Basic troubleshooting and technical support
+-   Responsible use of AI tools and automation
+
+4.  TECHNICAL CAREER FOUNDATIONS
+
+-   Programming logic, algorithms and data structures
+-   One general-purpose language (for example Python, Java, C++ or
+    JavaScript)
+-   Object-oriented and functional programming concepts
+-   Git, version control, branching and collaboration
+-   Command line and shell basics
+-   Debugging, testing and code quality
+-   Data structures, algorithmic complexity and problem solving
+-   Software development life cycle
+-   Requirements gathering and software design
+-   APIs, HTTP, JSON and authentication concepts
+-   Databases, SQL, data modelling and transactions
+-   Networking: IP, DNS, routing, ports and protocols
+-   Operating systems: processes, memory, files and concurrency
+-   Web fundamentals: HTML, CSS, JavaScript and browser behaviour
+-   Security fundamentals and secure coding
+-   Deployment, hosting, monitoring and maintenance
+-   Documentation and technical communication
+
+5.  SOFTWARE AND IT SPECIALISATIONS Choose based on interest; these are
+    career tracks, not a requirement to learn everything.
+
+-   Front-end development: React, Angular, Vue or similar
+-   Back-end development: Node.js, Java, Python, .NET, Go or similar
+-   Full-stack application development
+-   Mobile development: Android, iOS, Flutter or React Native
+-   Desktop application development
+-   UI engineering and accessibility
+-   UX research and interaction design
+-   Cloud computing: AWS, Azure, Google Cloud
+-   DevOps, CI/CD, containers and orchestration
+-   Site reliability engineering and observability
+-   Cybersecurity: networking, defensive security, risk and incident
+    response
+-   Ethical hacking and penetration testing within legal authorization
+-   Data analytics, business intelligence and dashboards
+-   Data engineering, pipelines and data warehouses
+-   Artificial intelligence and machine learning
+-   Generative AI, language models, prompting and evaluation
+-   MLOps and responsible AI
+-   Internet of Things and embedded systems
+-   Robotics, automation and control systems
+-   Game development and computer graphics
+-   Blockchain and distributed systems
+-   Enterprise software, ERP, CRM and business process systems
+-   Quality assurance, manual testing and test automation
+-   Technical support, systems administration and IT operations
+-   GIS, geospatial technology and remote sensing
+
+6.  DATA, MATHEMATICS AND ANALYTICAL SKILLS
+
+-   Algebra, functions and basic calculus concepts
+-   Probability, statistics and distributions
+-   Sampling, correlation and causation
+-   Hypothesis testing and uncertainty
+-   Linear algebra foundations for computing and AI
+-   Discrete mathematics and logic
+-   Data cleaning and validation
+-   Data visualisation and storytelling with data
+-   SQL and spreadsheet analysis
+-   Python or R for analysis
+-   Metrics, KPIs and performance measurement
+-   Forecasting and basic optimisation
+-   Experiment design and A/B testing
+-   Interpreting charts without misleading conclusions
+
+7.  BUSINESS AND ORGANISATIONAL KNOWLEDGE
+
+-   How organisations create value
+-   Business models and revenue models
+-   Basic accounting: income, expenses, assets and liabilities
+-   Profit and loss, balance sheets and cash flow
+-   Budgeting, costing, pricing and unit economics
+-   Marketing principles and customer research
+-   Sales process, lead generation and customer relationship management
+-   Operations, supply chains, inventory and logistics
+-   Procurement, vendors and contract basics
+-   Human resources and people operations
+-   Project management: scope, time, cost, risk and quality
+-   Agile, Scrum, Kanban and traditional project methods
+-   Business analysis and process mapping
+-   Strategy, competition and market research
+-   Entrepreneurship, startup validation and business planning
+-   Customer service and customer success
+-   Business continuity and risk management
+-   Corporate governance, ethics and compliance
+-   Business writing, proposals and presentations
+-   Product management and product lifecycle
+
+8.  NON-TECHNICAL PROFESSIONAL SKILLS
+
+-   Reliability, punctuality and ownership
+-   Teamwork and collaboration
+-   Leadership without formal authority
+-   Delegation and accountability
+-   Adaptability and resilience
+-   Initiative and proactive problem solving
+-   Professionalism and workplace conduct
+-   Time management and prioritisation
+-   Goal setting and execution
+-   Attention to detail
+-   Working independently and asking for help appropriately
+-   Managing ambiguity and changing requirements
+-   Handling pressure and setbacks
+-   Emotional intelligence and self-awareness
+-   Empathy, respect and inclusion
+-   Ethical judgement and integrity
+-   Networking and relationship building
+-   Mentoring and coaching
+-   Creativity and continuous improvement
+
+9.  EMPLOYABILITY AND CAREER DEVELOPMENT
+
+-   Understanding job roles, industries and career pathways
+-   Reading job descriptions and identifying required skills
+-   Mapping personal skills to role requirements
+-   Building a role-specific resume/CV
+-   Writing a cover letter when relevant
+-   LinkedIn and professional online presence
+-   Portfolio, GitHub, case studies and project demonstrations
+-   Internship, apprenticeship and entry-level job search
+-   Job portals, referrals and professional networking
+-   Recruiter communication and follow-up etiquette
+-   Aptitude tests: quantitative, verbal and logical reasoning
+-   Technical assessments and coding interviews where relevant
+-   HR interviews and behavioural interviews
+-   STAR method for experience-based answers
+-   Group discussions and assessment centres
+-   Salary research and compensation components
+-   Negotiating an offer professionally
+-   Understanding employment contracts and offer letters
+-   Joining formalities, onboarding and probation
+-   Workplace performance reviews and career planning
+-   Reskilling, upskilling and lifelong learning
+
+10. INTERVIEW AND ASSESSMENT PREPARATION
+
+-   Tell-me-about-yourself answer
+-   Explaining education, projects and responsibilities
+-   Explaining decisions, trade-offs and failures
+-   Demonstrating problem-solving step by step
+-   Role-specific technical fundamentals
+-   Case interviews and business scenarios
+-   Situational judgement questions
+-   Communication and presentation exercises
+-   Group discussion etiquette
+-   Asking thoughtful questions to the interviewer
+-   Avoiding fabricated experience; describing real contributions
+    accurately
+-   Practising mock interviews and reviewing performance
+
+11. FINANCIAL LITERACY
+
+-   Income, expenses, savings and budgeting
+-   Needs versus wants
+-   Emergency funds and financial goals
+-   Banking, accounts, UPI and digital payments
+-   Interest: simple and compound
+-   Inflation and purchasing power
+-   Credit scores, loans, EMIs and debt management
+-   Credit cards and responsible usage
+-   Taxes and payslips; country-specific tax basics
+-   Insurance: health, life, vehicle and property concepts
+-   Investing basics: risk, return, diversification and time horizon
+-   Mutual funds, index funds, shares, bonds and deposits
+-   Retirement and long-term planning
+-   Fraud, scams, phishing and financial safety
+-   Reading financial statements and fee disclosures
+-   Consumer rights and safe borrowing
+-   Basic entrepreneurship finance and cash flow Note: Learn before
+    making financial decisions; products and tax rules vary by country.
+
+12. PERSONAL MANAGEMENT AND INDEPENDENT LIVING
+
+-   Planning a week and managing competing priorities
+-   Building routines and consistent habits
+-   Setting measurable goals
+-   Personal organisation and task management
+-   Maintaining important documents and records
+-   Cooking basic nutritious meals
+-   Food hygiene and household cleanliness
+-   Laundry, clothing care and basic repairs
+-   Shopping, comparing prices and avoiding waste
+-   Using public transport and planning journeys
+-   Basic vehicle and road-safety awareness
+-   Understanding rent, deposits, utilities and household bills
+-   Communicating with landlords and service providers
+-   Home safety and basic maintenance
+-   Planning travel and managing bookings
+-   Emergency contacts and essential information
+
+13. HEALTH, WELLBEING AND SAFETY
+
+-   Basic health literacy and preventive care
+-   Sleep, nutrition, hydration and physical activity
+-   Stress management and healthy coping strategies
+-   Mental wellbeing and knowing when to seek support
+-   First aid and emergency response basics
+-   CPR/AED training through a recognised provider
+-   Personal hygiene and infection prevention
+-   Ergonomics, posture and screen breaks
+-   Substance-use awareness and risk reduction
+-   Online wellbeing and healthy technology habits
+-   Workplace health and safety
+-   Fire safety and evacuation awareness
+-   Road safety and responsible driving
+-   Consent, personal boundaries and respectful conduct
+-   Recognising unsafe situations and seeking help
+
+14. CIVIC, LEGAL AND SOCIAL AWARENESS
+
+-   Rights and responsibilities as a citizen
+-   How local, state and national government works
+-   Basic constitutional and democratic principles
+-   Voting, public services and civic participation
+-   Consumer protection and complaint mechanisms
+-   Basic contract and agreement awareness
+-   Employment rights and workplace protections
+-   Data privacy and cybercrime awareness
+-   Intellectual property: copyright, patents and trademarks
+-   Plagiarism, citations and academic integrity
+-   Anti-harassment, anti-discrimination and safe workplaces
+-   Environmental responsibility and sustainability
+-   Media literacy and responsible online participation
+-   Respect for cultural and social differences
+-   Volunteering and community engagement Note: Laws differ by
+    jurisdiction; use official local sources for legal decisions.
+
+15. DESIGN, MEDIA AND CREATIVE SKILLS
+
+-   Visual design principles: hierarchy, contrast, alignment and spacing
+-   Typography, colour and layout
+-   Figma or equivalent interface design tools
+-   Image editing and illustration
+-   Video editing and basic production
+-   Photography, lighting and composition
+-   Audio recording and editing
+-   Presentation and infographic design
+-   Content writing, copywriting and storytelling
+-   Social media content planning
+-   Branding and identity systems
+-   Accessibility in visual and digital content
+-   Creative briefs, feedback and revision
+-   Copyright, licensing and attribution
+
+16. SALES, MARKETING AND CUSTOMER-FACING SKILLS
+
+-   Understanding customer needs and pain points
+-   Market segmentation and positioning
+-   Branding and value propositions
+-   Digital marketing fundamentals
+-   Search engine optimisation (SEO)
+-   Search and social advertising concepts
+-   Social media strategy and analytics
+-   Email marketing and campaign measurement
+-   Content marketing and editorial planning
+-   Lead qualification and sales pipelines
+-   Discovery calls, demonstrations and objection handling
+-   Negotiation and closing ethically
+-   CRM tools and customer records
+-   Customer support, service recovery and retention
+-   Public relations and reputation management
+-   E-commerce and marketplace operations
+
+17. MANUFACTURING, ENGINEERING AND OPERATIONS
+
+-   Engineering drawing and technical documentation
+-   CAD and 3D modelling
+-   Materials and manufacturing processes
+-   Quality control and quality assurance
+-   Measurement, tolerances and metrology
+-   Lean principles and waste reduction
+-   Six Sigma and process improvement
+-   Production planning and scheduling
+-   Inventory and warehouse management
+-   Supply chain and logistics
+-   Industrial safety and risk assessment
+-   Maintenance and reliability
+-   PLC, SCADA and industrial automation
+-   Sensors, actuators and instrumentation
+-   Electrical and electronics fundamentals
+-   Sustainability and energy efficiency
+-   Industry 4.0 and industrial data systems
+
+18. EDUCATION, RESEARCH AND KNOWLEDGE WORK
+
+-   Finding and evaluating academic sources
+-   Reading research papers
+-   Research questions, methods and ethics
+-   Surveys, interviews and observation
+-   Data collection and analysis
+-   Referencing and citation styles
+-   Academic writing and technical reports
+-   Literature reviews and evidence synthesis
+-   Teaching, tutoring and explaining concepts
+-   Creating learning materials
+-   Knowledge management and documentation
+-   Scientific reasoning and reproducibility
+
+19. AI, AUTOMATION AND THE FUTURE OF WORK
+
+-   What AI can and cannot do
+-   Prompting with clear context, constraints and examples
+-   Checking AI outputs and verifying sources
+-   Hallucinations, bias, privacy and security risks
+-   Using AI for research, coding, writing and analysis responsibly
+-   Workflow automation and no-code/low-code tools
+-   APIs and connecting systems
+-   Human review and quality control
+-   Data governance and responsible AI
+-   Job-task changes and human skills that remain valuable
+-   Building domain expertise alongside AI tool skills
+
+20. ENTREPRENEURSHIP AND INNOVATION
+
+-   Identifying real problems worth solving
+-   Customer interviews and observation
+-   Market sizing and competitor analysis
+-   Value proposition and business model
+-   Minimum viable product (MVP)
+-   Prototyping and user testing
+-   Pricing and revenue strategy
+-   Sales and early customer acquisition
+-   Startup finance and runway
+-   Legal structure and compliance awareness
+-   Hiring, teamwork and founder responsibilities
+-   Pitch decks and investor communication
+-   Grants, incubators and startup ecosystems
+-   Failure analysis, iteration and responsible growth
+
+21. GLOBAL AND INTERCULTURAL READINESS
+
+-   Working with people from different backgrounds
+-   Time zones and remote collaboration
+-   Cultural awareness and respectful communication
+-   International business etiquette
+-   Professional English and clear written communication
+-   Global technology and industry trends
+-   Sustainability and global development challenges
+-   Working across distributed teams
+-   Understanding international roles and mobility requirements
+
+22. PRACTICAL PROJECTS AND EXPERIENCE
+
+-   Build a small project that solves a real problem
+-   Complete a project from requirements to deployment or delivery
+-   Document the problem, approach, results and limitations
+-   Use version control or an equivalent change-tracking method
+-   Work in a team with defined responsibilities
+-   Participate in internships, volunteering or apprenticeships
+-   Join clubs, professional societies or community initiatives
+-   Participate in hackathons, competitions or case challenges
+-   Contribute to open-source or community projects where appropriate
+-   Create a portfolio with evidence, not just skill claims
+-   Collect feedback and improve the work
+-   Measure outcomes: users, time saved, cost reduced or quality
+    improved
+
+23. INDUSTRY AWARENESS Explore at least a few industries and understand
+    their work, roles and skill needs:
+
+-   Information technology and software
+-   Banking, finance and insurance
+-   Healthcare and life sciences
+-   Education and edtech
+-   Manufacturing and automotive
+-   Aerospace, defence and space
+-   Energy, renewables and utilities
+-   Agriculture and food systems
+-   Construction and infrastructure
+-   Retail, e-commerce and consumer goods
+-   Telecommunications
+-   Logistics, transport and aviation
+-   Government and public services
+-   Consulting and professional services
+-   Media, entertainment and gaming
+-   Hospitality and tourism
+-   Environmental services and sustainability For each industry, learn
+    its customers, value chain, common roles, regulations, technology
+    and current challenges.
+
+24. PROFESSIONAL TOOLS TO RECOGNISE The exact tools depend on the role.
+    Become competent with a small relevant set rather than collecting
+    tool names.
+
+-   Documents, spreadsheets, slides and calendars
+-   Email, chat and video meetings
+-   Task boards and project management tools
+-   Git platforms and issue trackers
+-   IDEs, terminals and debugging tools
+-   SQL clients and database tools
+-   Design and prototyping tools
+-   BI and data visualisation tools
+-   Cloud platforms and deployment tools
+-   CRM, ERP and help-desk platforms
+-   Documentation and knowledge-base tools
+-   AI assistants and automation platforms
+-   Security, backup and monitoring tools
+
+25. ETHICS, TRUST AND PROFESSIONAL RESPONSIBILITY
+
+-   Honesty in resumes, interviews and project claims
+-   Respecting confidentiality and private data
+-   Secure handling of credentials and information
+-   Avoiding plagiarism and respecting intellectual property
+-   Fairness, accessibility and inclusion
+-   Responsible AI and human oversight
+-   Environmental and social impact
+-   Reporting risks and mistakes transparently
+-   Avoiding conflicts of interest
+-   Professional accountability
+
+============================================================ A PRACTICAL
+PRIORITY ORDER
+============================================================
+
+LEVEL 1 — ESSENTIAL FOR ALMOST EVERYONE [ ] Clear communication and
+professional writing [ ] Reading, numeracy and critical thinking [ ]
+Computer and internet literacy [ ] Documents, spreadsheets and
+presentations [ ] Time management and reliability [ ] Teamwork,
+adaptability and problem solving [ ] Financial literacy and personal
+safety [ ] Resume, interview and job-search basics [ ] Digital privacy
+and cybersecurity basics [ ] One practical project or work sample
+
+LEVEL 2 — EMPLOYABILITY CORE [ ] Choose a target role or career
+direction [ ] Study the skills in real job descriptions [ ] Build
+role-specific technical or domain knowledge [ ] Learn relevant
+professional tools [ ] Complete 2-3 substantial projects or case studies
+[ ] Practise interviews and presentations [ ] Seek internships,
+volunteering or real clients [ ] Build a credible portfolio and
+professional network
+
+LEVEL 3 — SPECIALISATION [ ] Select one primary specialisation [ ] Learn
+its foundations deeply [ ] Learn the tools commonly used in that field [
+] Understand the industry’s business context [ ] Build advanced projects
+and measurable outcomes [ ] Keep learning as standards and tools change
+
+A SIMPLE 90-DAY STARTER PLAN Weeks 1-2: Assess strengths, interests and
+target roles. Improve writing, speaking and computer basics. Weeks 3-4:
+Learn spreadsheets, presentations, professional email and time
+management. Weeks 5-6: Choose one career track. Study its foundations
+and analyse 10 relevant job descriptions. Weeks 7-8: Build a small
+practical project or case study. Document the work. Weeks 9-10: Improve
+resume, portfolio and professional profile. Practise interviews. Weeks
+11-12: Get feedback, refine the project, apply for internships or
+entry-level opportunities, and plan the next learning cycle.
+
+A USEFUL SKILL-TRACKING TEMPLATE For every topic, record: - Topic: - Why
+it matters: - Current level: Not started / Beginner / Practising /
+Working knowledge / Strong - Learning resource: - Practice completed: -
+Project or evidence: - Date reviewed: - Next action:
+
+FINAL GUIDANCE A long checklist is a map, not a demand. Employability
+comes from combining: 1. Foundational skills that transfer between jobs.
+2. Deep ability in a chosen field. 3. Evidence that you can apply what
+you know. 4. Communication, reliability and professional behaviour. 5.
+The ability to keep learning.
+
+Do not try to learn every programming language, framework, certificate
+or business tool. Choose skills based on the roles and industries you
+want to enter, practise them consistently, and demonstrate results.
