@@ -41,6 +41,14 @@ function createApp() {
   app.use(mongoSanitize);
   if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 
+  app.get('/', (_req, res) =>
+    res.json({
+      service: 'SkillBridge API',
+      status: 'ok',
+      health: '/api/health',
+    })
+  );
+
   app.get('/api/health', (_req, res) =>
     res.json({
       status: 'ok',

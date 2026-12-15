@@ -210,6 +210,8 @@ test('Resume upload validates PDF magic bytes and enforces authenticated retriev
 test('Serverless adapter exports Express app cleanly', async () => {
   const serverlessApp = require('../api/index');
   assert.equal(typeof serverlessApp, 'function');
+  const root = await request(serverlessApp).get('/').expect(200);
+  assert.equal(root.body.status, 'ok');
   const health = await request(serverlessApp).get('/api/health').expect(200);
   assert.equal(health.body.status, 'ok');
 });
