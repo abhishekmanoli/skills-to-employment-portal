@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import { ImageOrInitials } from '../../components/common/ImageOrInitials';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -57,7 +58,7 @@ export const JobDiscoveryPage = () => {
     });
     return (<div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold text-neutral-900">
             Job & Internship Opportunities
@@ -75,24 +76,24 @@ export const JobDiscoveryPage = () => {
       </div>
 
       {/* Search and Filters Bar */}
-      <div className="bg-white p-3 rounded-lg border border-neutral-200 shadow-subtle flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-white p-3 rounded-lg shadow-card flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative w-full sm:w-80">
           <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2"/>
           <input type="text" placeholder="Search role, company, or skill..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full bg-neutral-50 border border-neutral-200 rounded-md pl-9 pr-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-neutral-900 focus:bg-white transition-colors"/>
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-          <select value={selectedType} onChange={(e) => setSelectedType(e.target.value)} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
+          <SelectMenu value={selectedType} onChange={(e) => setSelectedType(e.target.value)} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
             <option value="All">All Types</option>
             <option value="Internship">Internship</option>
             <option value="Full-time">Full-time</option>
             <option value="Remote">Remote</option>
-          </select>
+          </SelectMenu>
 
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
+          <SelectMenu value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
             <option value="match">Match Score</option>
             <option value="date">Most Recent</option>
-          </select>
+          </SelectMenu>
         </div>
       </div>
 

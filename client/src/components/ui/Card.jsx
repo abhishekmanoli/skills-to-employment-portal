@@ -2,12 +2,12 @@ import React from 'react';
 import { cn } from '../../utils/cn';
 export const Card = ({ className, variant = 'default', noPadding = false, children, ...props }) => {
     const variants = {
-        default: 'bg-white border border-neutral-200 shadow-subtle',
-        interactive: 'bg-white border border-neutral-200 shadow-subtle hover:border-neutral-300 transition-colors duration-150 cursor-pointer',
+        default: 'bg-white border border-transparent shadow-card',
+        interactive: 'bg-white border border-transparent shadow-card hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200 cursor-pointer',
         flat: 'bg-neutral-50/70 border border-neutral-200/80',
         ghost: 'bg-transparent border border-transparent shadow-none',
     };
-    return (<div className={cn('rounded-xl transition-colors', variants[variant], !noPadding && 'p-5 sm:p-6', className)} {...props}>
+    return (<div className={cn('rounded-2xl transition-colors', variants[variant], !noPadding && 'p-5 sm:p-6', className)} {...props}>
       {children}
     </div>);
 };

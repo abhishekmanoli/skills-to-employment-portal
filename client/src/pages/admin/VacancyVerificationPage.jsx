@@ -69,7 +69,7 @@ export const VacancyVerificationPage = () => {
         <SearchBox value={q} onChange={setQ} placeholder="Search title, organisation, place" />
       </div>
 
-      <div className="bg-white rounded-xl border border-neutral-200 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-x-auto">
         {loading ? (
           <Loading />
         ) : rows.length === 0 ? (
@@ -83,7 +83,7 @@ export const VacancyVerificationPage = () => {
                 <TableHead>Location</TableHead>
                 <TableHead>Posted</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="whitespace-nowrap">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -104,7 +104,7 @@ export const VacancyVerificationPage = () => {
                     <TableCell className="text-xs">{v.location}</TableCell>
                     <TableCell className="text-xs">{fmtDate(v.createdAt)}</TableCell>
                     <TableCell>{statusBadge(v)}</TableCell>
-                    <TableCell className="text-right whitespace-nowrap space-x-1.5">
+                    <TableCell className="whitespace-nowrap space-x-1.5">
                       <Button size="xs" variant="ghost" leftIcon={<Eye className="w-3.5 h-3.5" />} onClick={() => setViewing(v)}>View</Button>
                       {v.verificationStatus !== 'approved' && <Button size="xs" variant="success" onClick={() => approve(v)}>Approve</Button>}
                       {v.verificationStatus !== 'rejected' && <Button size="xs" variant="danger" onClick={() => setRejecting(v)}>Reject</Button>}

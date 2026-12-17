@@ -5,7 +5,7 @@ import { authService } from '../../services/authService';
 import { useToast } from '../../components/ui/Toast';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
-import { Card } from '../../components/ui/Card';
+import { AuthShell } from '../../components/common/AuthShell';
 export const ForgotPasswordPage = () => {
     const { success, error } = useToast();
     const [email, setEmail] = useState('');
@@ -30,26 +30,8 @@ export const ForgotPasswordPage = () => {
             setIsLoading(false);
         }
     };
-    return (<div className="min-h-screen bg-background flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center space-y-2">
-        <Link to="/" className="inline-flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center text-white shadow-2xs">
-            <Compass className="w-4 h-4"/>
-          </div>
-          <span className="font-semibold text-lg tracking-tight text-neutral-900">
-            SkillBridge
-          </span>
-        </Link>
-        <h2 className="text-xl font-semibold text-neutral-900">
-          Reset password
-        </h2>
-        <p className="text-xs text-neutral-500">
-          Enter your email to receive recovery instructions.
-        </p>
-      </div>
-
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-sm px-4 sm:px-0">
-        <Card className="p-5 sm:p-6 shadow-subtle border-neutral-200 space-y-4">
+    return (<AuthShell title="Reset password" subtitle="Enter your email to receive recovery instructions.">
+        <div className="space-y-5">
           {submitted ? (<div className="text-center space-y-3 py-2">
               <div className="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-5 h-5"/>
@@ -80,7 +62,6 @@ export const ForgotPasswordPage = () => {
                 </Link>
               </div>
             </form>)}
-        </Card>
-      </div>
-    </div>);
+        </div>
+    </AuthShell>);
 };

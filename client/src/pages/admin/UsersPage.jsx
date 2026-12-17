@@ -50,7 +50,7 @@ export const UsersPage = () => {
         <SearchBox value={q} onChange={setQ} placeholder="Search name, email, phone, city" />
       </div>
 
-      <div className="bg-white rounded-xl border border-neutral-200 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-x-auto">
         {loading ? (
           <Loading />
         ) : rows.length === 0 ? (
@@ -65,7 +65,7 @@ export const UsersPage = () => {
                 <TableHead>Joined</TableHead>
                 <TableHead>Last login</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Action</TableHead>
+                <TableHead className="whitespace-nowrap">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -85,7 +85,7 @@ export const UsersPage = () => {
                   <TableCell className="text-xs whitespace-nowrap">{fmtDate(u.createdAt)}</TableCell>
                   <TableCell className="text-xs whitespace-nowrap">{u.lastLoginAt ? fmtDate(u.lastLoginAt) : 'Never'}</TableCell>
                   <TableCell>{u.active === false ? <Badge variant="danger">Deactivated</Badge> : <Badge variant="success">Active</Badge>}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="whitespace-nowrap">
                     {u.id !== currentUser?.id && (
                       u.active === false ? (
                         <Button size="xs" variant="secondary" onClick={() => toggle(u).catch(() => {})}>Reactivate</Button>

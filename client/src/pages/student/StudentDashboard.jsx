@@ -6,6 +6,7 @@ import { applicationService } from '../../services/applicationService';
 import { jobService } from '../../services/jobService';
 import { Button } from '../../components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
+import { WelcomeBar } from '../../components/common/WelcomeBar';
 import { Badge } from '../../components/ui/Badge';
 import { useToast } from '../../components/ui/Toast';
 export const StudentDashboard = () => {
@@ -34,8 +35,9 @@ export const StudentDashboard = () => {
         }
     };
     return (<div className="space-y-6 pb-12">
+      <WelcomeBar name={profile.fullName.split(' ')[0]} tip="Update your profile to improve your matches" tipTo="/student/profile"/>
       {/* 1. Welcome Section – Minimal, Sophisticated, Spacious */}
-      <div className="bg-white rounded-xl p-6 border border-neutral-200 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="bg-white rounded-2xl p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
@@ -67,12 +69,12 @@ export const StudentDashboard = () => {
       {/* 2. Key Metrics Grid – Clean, Neutral */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1 */}
-        <Card className="p-4 sm:p-5">
+        <Card className="p-4 sm:p-5 stat-featured gradient-orange">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-neutral-500">
               Profile Completeness
             </span>
-            <Award className="w-4 h-4 text-neutral-400"/>
+            <Award className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
@@ -93,7 +95,7 @@ export const StudentDashboard = () => {
             <span className="text-xs font-medium text-neutral-500">
               Verified Skills
             </span>
-            <GraduationCap className="w-4 h-4 text-neutral-400"/>
+            <GraduationCap className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
@@ -114,7 +116,7 @@ export const StudentDashboard = () => {
             <span className="text-xs font-medium text-neutral-500">
               Applications
             </span>
-            <FileText className="w-4 h-4 text-neutral-400"/>
+            <FileText className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
@@ -135,7 +137,7 @@ export const StudentDashboard = () => {
             <span className="text-xs font-medium text-neutral-500">
               Shortlisted
             </span>
-            <TrendingUp className="w-4 h-4 text-neutral-400"/>
+            <TrendingUp className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
@@ -266,7 +268,7 @@ export const StudentDashboard = () => {
         {/* Right Column: Actions, Recent Applications & Notifications */}
         <div className="lg:col-span-4 space-y-6">
           {/* Diagnostic Action Card */}
-          <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/70 space-y-2.5">
+          <div className="p-4 rounded-2xl border border-neutral-200 bg-neutral-50/70 space-y-2.5">
             <div className="flex items-center gap-2">
               <Target className="w-4 h-4 text-neutral-700"/>
               <h4 className="font-semibold text-neutral-900 text-xs sm:text-sm">

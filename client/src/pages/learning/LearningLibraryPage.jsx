@@ -68,7 +68,7 @@ export const LearningLibraryPage = () => {
 
   return (
     <div className="space-y-5 pb-12">
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold text-neutral-900 flex items-center gap-2">
             <BookOpen className="w-5 h-5" /> Free Learning Library
@@ -92,7 +92,7 @@ export const LearningLibraryPage = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Categories */}
-        <aside className={cn('lg:col-span-3 bg-white rounded-xl border border-neutral-200 p-2 max-h-[75vh] overflow-y-auto', query && 'opacity-50')}>
+        <aside className={cn('lg:col-span-3 bg-white rounded-2xl border border-neutral-200 p-2 max-h-[75vh] overflow-y-auto', query && 'opacity-50')}>
           {categories.map((c) => (
             <button
               key={c.slug}
@@ -115,7 +115,7 @@ export const LearningLibraryPage = () => {
         </aside>
 
         {/* Topics */}
-        <section className="lg:col-span-3 bg-white rounded-xl border border-neutral-200 p-2 max-h-[75vh] overflow-y-auto">
+        <section className="lg:col-span-3 bg-white rounded-2xl border border-neutral-200 p-2 max-h-[75vh] overflow-y-auto">
           <p className="px-2 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
             {query ? `Results for “${query}”` : activeCategory?.category}
           </p>
@@ -143,7 +143,7 @@ export const LearningLibraryPage = () => {
         </section>
 
         {/* Videos */}
-        <section className="lg:col-span-6 bg-white rounded-xl border border-neutral-200 p-4 space-y-3 min-h-[300px]">
+        <section className="lg:col-span-6 bg-white rounded-2xl border border-neutral-200 p-4 space-y-3 min-h-[300px]">
           {!selected ? (
             <p className="text-sm text-neutral-500">Select a topic to see its videos.</p>
           ) : (

@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useState } from 'react';
 import { Plus, Pencil, ExternalLink } from 'lucide-react';
 import { adminApi } from '../../services/adminService';
@@ -65,7 +66,7 @@ export const TrainingsAdminPage = () => {
       <ErrorNote error={error} />
       <SearchBox value={q} onChange={setQ} placeholder="Search course, provider, skill" />
 
-      <div className="bg-white rounded-xl border border-neutral-200 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-x-auto">
         {loading ? (
           <Loading />
         ) : rows.length === 0 ? (
@@ -80,7 +81,7 @@ export const TrainingsAdminPage = () => {
                 <TableHead>Duration</TableHead>
                 <TableHead>Videos</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="whitespace-nowrap">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -95,7 +96,7 @@ export const TrainingsAdminPage = () => {
                   <TableCell className="text-xs">{t.durationWeeks} wk</TableCell>
                   <TableCell className="text-xs">{t.videos?.length || 0}</TableCell>
                   <TableCell>{t.active === false ? <Badge variant="default">Inactive</Badge> : <Badge variant="success">Active</Badge>}</TableCell>
-                  <TableCell className="text-right whitespace-nowrap space-x-1.5">
+                  <TableCell className="whitespace-nowrap space-x-1.5">
                     <Button size="xs" variant="ghost" leftIcon={<Pencil className="w-3 h-3" />} onClick={() => setForm({ ...BLANK, ...t, skillTags: t.skillTags.join(', ') })}>Edit</Button>
                     {t.active === false ? (
                       <Button size="xs" variant="secondary" onClick={() => setActive(t, true).catch(() => {})}>Reactivate</Button>
@@ -121,12 +122,12 @@ export const TrainingsAdminPage = () => {
             <Field label="Skill tags" hint="Comma separated. Must match skill names used in vacancies, e.g. MS Excel, Typing"><input className={inputCls} value={form.skillTags} onChange={set('skillTags')} /></Field>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <Field label="Mode">
-                <select className={inputCls} value={form.mode} onChange={set('mode')}><option value="online">Online</option><option value="offline">Offline</option></select>
+                <SelectMenu className={inputCls} value={form.mode} onChange={set('mode')}><option value="online">Online</option><option value="offline">Offline</option></SelectMenu>
               </Field>
               <Field label="Location"><input className={inputCls} value={form.mode === 'online' ? 'Online' : form.location} disabled={form.mode === 'online'} onChange={set('location')} /></Field>
               <Field label="Weeks"><input type="number" min="1" className={inputCls} value={form.durationWeeks} onChange={set('durationWeeks')} /></Field>
               <Field label="Level">
-                <select className={inputCls} value={form.level} onChange={set('level')}>{['Beginner', 'Intermediate', 'Advanced'].map((l) => <option key={l}>{l}</option>)}</select>
+                <SelectMenu className={inputCls} value={form.level} onChange={set('level')}>{['Beginner', 'Intermediate', 'Advanced'].map((l) => <option key={l}>{l}</option>)}</SelectMenu>
               </Field>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

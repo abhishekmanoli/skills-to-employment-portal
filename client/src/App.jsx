@@ -17,7 +17,7 @@ const Shell = () => {
   const { isReady, dataVersion } = useAuth();
   if (!isReady) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="flex items-center gap-3 text-sm text-neutral-500">
           <span className="w-4 h-4 rounded-full border-2 border-neutral-300 border-t-neutral-800 animate-spin" />
           Loading SkillBridge…

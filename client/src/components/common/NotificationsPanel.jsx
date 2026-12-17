@@ -51,9 +51,9 @@ export const NotificationsPanel = ({ open, onClose }) => {
                 onClose();
                 if (n.link) navigate(n.link);
               }}
-              className={`w-full text-left px-4 py-3 border-b border-neutral-50 hover:bg-neutral-50 flex gap-2.5 ${n.read ? '' : 'bg-blue-50/40'}`}
+              className={`w-full text-left px-4 py-3 border-b border-neutral-50 hover:bg-neutral-50 flex gap-2.5 ${n.read ? '' : 'bg-orange-50/40'}`}
             >
-              <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${n.read ? 'bg-transparent' : 'bg-blue-500'}`} />
+              <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${n.read ? 'bg-transparent' : 'bg-orange-500'}`} />
               <span className="flex-1">
                 <span className="block text-xs text-neutral-800 leading-snug">{n.message}</span>
                 <span className="block text-[10px] text-neutral-400 mt-0.5">{timeAgo(n.createdAt)}</span>

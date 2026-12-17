@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, User, GraduationCap, Target, Briefcase, FileCheck, PlayCircle, MapPin, } from 'lucide-react';
+import { LayoutDashboard, User, GraduationCap, Target, Handshake, FileCheck, PlayCircle, MapPin, } from 'lucide-react';
 import { useDataChanged } from '../context/AuthContext';
 import { AppLayout } from '../components/layout/AppLayout';
 import { useAuth } from '../context/AuthContext';
@@ -52,7 +52,7 @@ export const StudentLayout = ({ children, pageTitle = 'Student Portal', }) => {
                     id: 'jobs',
                     label: 'Job Discovery',
                     path: '/student/jobs',
-                    icon: <Briefcase className="w-4 h-4"/>,
+                    icon: <Handshake className="w-4 h-4"/>,
                 },
                 {
                     id: 'applications',

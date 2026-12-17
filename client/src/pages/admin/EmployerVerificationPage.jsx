@@ -8,6 +8,22 @@ import { ImageOrInitials } from '../../components/common/ImageOrInitials';
 import { PageHeader, SearchBox, FilterSelect, Loading, Empty, ErrorNote, ConfirmDialog, useAdminData } from './adminUi';
 
 /** FR9 — approve or reject employers / NGOs after reviewing their details. */
+/** One icon + text line inside an organisation card. */
+const Detail = ({ icon: Icon, children }) => (
+  <li className="flex items-center gap-2.5 min-w-0">
+    <span className="w-7 h-7 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0"><Icon className="w-3.5 h-3.5" /></span>
+    <span className="truncate">{children}</span>
+  </li>
+);
+
+/** Small number tile (label under a big value). */
+const Tile = ({ label, value, accent }) => (
+  <div className={`rounded-2xl px-4 py-3 ${accent ? 'bg-brand-50' : 'bg-neutral-50'}`}>
+    <div className={`text-2xl font-semibold tracking-tight ${accent ? 'text-brand-600' : 'text-neutral-900'}`}>{value}</div>
+    <div className="text-[11px] text-neutral-500">{label}</div>
+  </div>
+);
+
 export const EmployerVerificationPage = () => {
   const { success, error: toastError } = useToast();
   const { data, setData, error, loading } = useAdminData(() => Promise.all([adminApi.employers(), adminApi.vacancies()]));
@@ -52,46 +68,56 @@ export const EmployerVerificationPage = () => {
       {loading ? (
         <Loading />
       ) : rows.length === 0 ? (
-        <div className="bg-white rounded-xl border border-neutral-200"><Empty>No organisations here.</Empty></div>
+        <div className="bg-white rounded-3xl shadow-card"><Empty>No organisations here.</Empty></div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {rows.map((e) => {
             const jobs = jobsOf(e.id);
             return (
-              <div key={e.id} className="bg-white rounded-xl border border-neutral-200 p-4 space-y-3">
-                <div className="flex items-start gap-3">
-                  <ImageOrInitials src={e.logo} name={e.companyName} className="w-11 h-11 rounded-lg" />
-                  <div className="flex-1 min-w-0">
+              <article key={e.id} className="group bg-white rounded-3xl shadow-card p-5 sm:p-6 flex flex-col gap-5 hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200">
+                {/* Identity */}
+                <header className="flex items-start gap-4">
+                  <ImageOrInitials src={e.logo} name={e.companyName} className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-700 font-semibold flex-shrink-0" />
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <h3 className="text-base font-semibold text-neutral-900 tracking-tight truncate">{e.companyName}</h3>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-semibold text-neutral-900">{e.companyName}</h3>
                       <Badge variant="outline">{e.orgType === 'NGO' ? 'NGO' : 'Company'}</Badge>
-                      {e.verified ? <Badge variant="success">Verified</Badge> : <Badge variant="warning">Unverified</Badge>}
+                      <span className="text-xs text-neutral-400">Joined {fmtDate(e.createdAt)}</span>
                     </div>
-                    <p className="text-xs text-neutral-500">Joined {fmtDate(e.createdAt)}</p>
                   </div>
+                  {e.verified ? <Badge variant="success" hasDot>Verified</Badge> : <Badge variant="warning" hasDot>Unverified</Badge>}
+                </header>
+
+                <p className="text-sm text-neutral-600 leading-relaxed line-clamp-2">{e.description || 'No description provided.'}</p>
+
+                {/* Details */}
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-xs text-neutral-700">
+                  <Detail icon={Building2}>{e.industry || '—'}</Detail>
+                  <Detail icon={MapPin}>{e.location || '—'}</Detail>
+                  <Detail icon={Users2}>{e.size || '—'}</Detail>
+                  <Detail icon={Globe}>{e.website ? <a href={e.website} target="_blank" rel="noreferrer" className="hover:text-brand-600 hover:underline truncate">{e.website.replace(/^https?:\/\//, '')}</a> : '—'}</Detail>
+                </ul>
+
+                {/* Vacancy numbers */}
+                <div className="grid grid-cols-3 gap-3">
+                  <Tile label="Vacancies" value={jobs.length} />
+                  <Tile label="Approved" value={jobs.filter((j) => j.verified).length} />
+                  <Tile label="Pending" value={jobs.filter((j) => (j.verificationStatus || 'pending') === 'pending').length} accent />
                 </div>
-                <p className="text-xs text-neutral-700">{e.description || 'No description provided.'}</p>
-                <div className="grid grid-cols-2 gap-2 text-[11px] text-neutral-600">
-                  <span className="inline-flex items-center gap-1"><Building2 className="w-3 h-3" /> {e.industry || '—'}</span>
-                  <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" /> {e.location || '—'}</span>
-                  <span className="inline-flex items-center gap-1"><Users2 className="w-3 h-3" /> {e.size || '—'}</span>
-                  <span className="inline-flex items-center gap-1 truncate"><Globe className="w-3 h-3" /> {e.website ? <a href={e.website} target="_blank" rel="noreferrer" className="hover:underline truncate">{e.website.replace(/^https?:\/\//, '')}</a> : '—'}</span>
-                </div>
-                <p className="text-[11px] text-neutral-500">
-                  {jobs.length} vacanc{jobs.length === 1 ? 'y' : 'ies'} posted • {jobs.filter((j) => j.verified).length} approved • {jobs.filter((j) => (j.verificationStatus || 'pending') === 'pending').length} pending
-                </p>
-                {e.verificationNote && <p className="text-[11px] text-red-700">Note: {e.verificationNote}</p>}
-                <div className="flex justify-end gap-2 pt-1 border-t border-neutral-100">
+
+                {e.verificationNote && <p className="rounded-2xl bg-red-50 px-4 py-2.5 text-xs text-red-700">Note: {e.verificationNote}</p>}
+
+                <footer className="flex justify-end gap-2 mt-auto">
                   {e.verified ? (
-                    <Button size="xs" variant="secondary" onClick={() => setRevoking(e)}>Revoke verification</Button>
+                    <Button size="sm" variant="secondary" onClick={() => setRevoking(e)}>Revoke verification</Button>
                   ) : (
                     <>
-                      <Button size="xs" variant="danger" onClick={() => setRevoking(e)}>Decline</Button>
-                      <Button size="xs" variant="success" onClick={() => save(e, true).catch(() => {})}>Verify organisation</Button>
+                      <Button size="sm" variant="secondary" onClick={() => setRevoking(e)}>Decline</Button>
+                      <Button size="sm" variant="accent" onClick={() => save(e, true).catch(() => {})}>Verify organisation</Button>
                     </>
                   )}
-                </div>
-              </div>
+                </footer>
+              </article>
             );
           })}
         </div>

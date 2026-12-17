@@ -72,7 +72,7 @@ export const EmployerJobsPage = () => {
     };
     return (<div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold text-neutral-900">
             Job Vacancies

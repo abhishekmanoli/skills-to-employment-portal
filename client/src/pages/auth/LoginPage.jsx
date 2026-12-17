@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Compass, ArrowRight, ShieldCheck, UserCheck, Briefcase } from 'lucide-react';
+import { Compass, ArrowRight, ShieldCheck, UserCheck, Handshake } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { DEMO_PASSWORD } from '../../services/authService';
 import { useToast } from '../../components/ui/Toast';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
-import { Card } from '../../components/ui/Card';
+import { AuthShell } from '../../components/common/AuthShell';
 export const LoginPage = () => {
     const { login } = useAuth();
     const { success, error } = useToast();
@@ -76,27 +76,8 @@ export const LoginPage = () => {
             setIsLoading(false);
         }
     };
-    return (<div className="min-h-screen bg-background flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      {/* Brand Header */}
-      <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center space-y-2">
-        <Link to="/" className="inline-flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center text-white shadow-2xs">
-            <Compass className="w-4 h-4"/>
-          </div>
-          <span className="font-semibold text-lg tracking-tight text-neutral-900">
-            SkillBridge
-          </span>
-        </Link>
-        <h2 className="text-xl font-semibold text-neutral-900">
-          Sign in to your account
-        </h2>
-        <p className="text-xs text-neutral-500">
-          Select a role or enter your credentials.
-        </p>
-      </div>
-
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-sm px-4 sm:px-0">
-        <Card className="p-5 sm:p-6 shadow-subtle border-neutral-200 space-y-5">
+    return (<AuthShell title="Sign in to your account" subtitle="Select a role or enter your credentials.">
+        <div className="space-y-5">
           {/* Persona Switcher Buttons */}
           <div className="space-y-1.5">
             <span className="text-[11px] font-medium text-neutral-500">
@@ -113,7 +94,7 @@ export const LoginPage = () => {
               <button type="button" onClick={() => handleQuickLogin('employer')} className={`flex flex-col items-center justify-center p-2 rounded-lg border text-center transition-colors ${role === 'employer'
             ? 'border-neutral-900 bg-neutral-900 text-white font-medium'
             : 'border-neutral-200 hover:border-neutral-300 text-neutral-700 bg-white'}`}>
-                <Briefcase className="w-3.5 h-3.5 mb-1"/>
+                <Handshake className="w-3.5 h-3.5 mb-1"/>
                 <span className="text-xs">Employer</span>
               </button>
 
@@ -161,7 +142,6 @@ export const LoginPage = () => {
               Create account
             </Link>
           </div>
-        </Card>
-      </div>
-    </div>);
+        </div>
+    </AuthShell>);
 };

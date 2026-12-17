@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, Users, CheckCircle2, Clock, Plus, ArrowRight, } from 'lucide-react';
+import { Handshake, Users, CheckCircle2, Clock, Plus, ArrowRight, } from 'lucide-react';
 import { employerService } from '../../services/employerService';
 import { jobService } from '../../services/jobService';
 import { applicationService } from '../../services/applicationService';
 import { Button } from '../../components/ui/Button';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
+import { WelcomeBar } from '../../components/common/WelcomeBar';
 import { Badge } from '../../components/ui/Badge';
 import { Avatar } from '../../components/ui/Avatar';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../components/ui/Table';
@@ -26,8 +27,9 @@ export const EmployerDashboard = () => {
         navigate('/employer/dashboard');
     };
     return (<div className="space-y-6 pb-12">
+      <WelcomeBar name={profile.companyName} tip="Post a vacancy to reach verified candidates" tipTo="/employer/jobs"/>
       {/* 1. Recruiter Welcome – Minimalist & Professional */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
@@ -58,12 +60,12 @@ export const EmployerDashboard = () => {
 
       {/* 2. Key Metrics Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-4 sm:p-5">
+        <Card className="p-4 sm:p-5 stat-featured gradient-orange">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-neutral-500">
               Active Vacancies
             </span>
-            <Briefcase className="w-4 h-4 text-neutral-400"/>
+            <Handshake className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
@@ -83,7 +85,7 @@ export const EmployerDashboard = () => {
             <span className="text-xs font-medium text-neutral-500">
               Total Applicants
             </span>
-            <Users className="w-4 h-4 text-neutral-400"/>
+            <Users className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
@@ -103,7 +105,7 @@ export const EmployerDashboard = () => {
             <span className="text-xs font-medium text-neutral-500">
               Shortlisted
             </span>
-            <CheckCircle2 className="w-4 h-4 text-neutral-400"/>
+            <CheckCircle2 className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
@@ -123,7 +125,7 @@ export const EmployerDashboard = () => {
             <span className="text-xs font-medium text-neutral-500">
               Pending Decisions
             </span>
-            <Clock className="w-4 h-4 text-neutral-400"/>
+            <Clock className="w-8 h-8 p-2 rounded-full bg-brand-50 text-brand-600"/>
           </div>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">

@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -81,19 +82,19 @@ export const SupportServicesPage = () => {
 
   return (
     <div className="space-y-5 pb-12">
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-neutral-900">Local Support Services</h2>
           <p className="text-xs sm:text-sm text-neutral-500">Skill centres, career counselling and employment exchanges near you.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <select className={select} value={type} onChange={(e) => setType(e.target.value)}>
+          <SelectMenu className={select} value={type} onChange={(e) => setType(e.target.value)}>
             <option value="">All types</option>
             {Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-          <select className={select} value={radiusKm} onChange={(e) => setRadiusKm(Number(e.target.value))}>
+          </SelectMenu>
+          <SelectMenu className={select} value={radiusKm} onChange={(e) => setRadiusKm(Number(e.target.value))}>
             {[5, 10, 25, 50, 100].map((r) => <option key={r} value={r}>Within {r} km</option>)}
-          </select>
+          </SelectMenu>
           <Button variant="secondary" size="sm" leftIcon={<LocateFixed className="w-3.5 h-3.5" />} onClick={useMyLocation}>Use my location</Button>
         </div>
       </div>
@@ -101,15 +102,15 @@ export const SupportServicesPage = () => {
       {err && <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">{err}</div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-        <div ref={mapEl} className="lg:col-span-3 h-[420px] lg:h-[560px] rounded-xl border border-neutral-200 overflow-hidden z-0" />
+        <div ref={mapEl} className="lg:col-span-3 h-[420px] lg:h-[560px] rounded-2xl border border-neutral-200 overflow-hidden z-0" />
         <div className="lg:col-span-2 space-y-2 max-h-[560px] overflow-y-auto">
           {loading ? (
             <div className="p-6 flex justify-center"><Loader2 className="w-4 h-4 animate-spin text-neutral-400" /></div>
           ) : services.length === 0 ? (
-            <div className="bg-white rounded-xl border border-neutral-200 p-6 text-sm text-neutral-500">No services within {radiusKm} km. Try a larger distance.</div>
+            <div className="bg-white rounded-2xl border border-neutral-200 p-6 text-sm text-neutral-500">No services within {radiusKm} km. Try a larger distance.</div>
           ) : (
             services.map((s) => (
-              <button key={s.id} onClick={() => focus(s)} className="w-full text-left bg-white rounded-xl border border-neutral-200 p-3.5 hover:border-neutral-400 transition-colors space-y-1.5">
+              <button key={s.id} onClick={() => focus(s)} className="w-full text-left bg-white rounded-2xl border border-neutral-200 p-3.5 hover:border-neutral-400 transition-colors space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-sm font-semibold text-neutral-900">{s.name}</h3>
                   {s.distanceKm !== undefined && <span className="text-[11px] text-neutral-500 flex-shrink-0">{s.distanceKm} km</span>}

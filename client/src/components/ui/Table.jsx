@@ -2,14 +2,14 @@ import React from 'react';
 import { Database } from 'lucide-react';
 import { cn } from '../../utils/cn';
 export const Table = ({ className, children, ...props }) => {
-    return (<div className="w-full overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+    return (<div className="w-full overflow-x-auto rounded-2xl bg-white shadow-card">
       <table className={cn('w-full text-left text-xs sm:text-sm border-collapse', className)} {...props}>
         {children}
       </table>
     </div>);
 };
 export const TableHeader = ({ className, children, ...props }) => {
-    return (<thead className={cn('bg-neutral-50/80 border-b border-neutral-200 text-xs font-medium text-neutral-500', className)} {...props}>
+    return (<thead className={cn('border-b border-neutral-200 text-xs font-semibold text-neutral-900', className)} {...props}>
       {children}
     </thead>);
 };
@@ -19,23 +19,23 @@ export const TableBody = ({ className, children, ...props }) => {
     </tbody>);
 };
 export const TableRow = ({ className, isSelected, children, ...props }) => {
-    return (<tr className={cn('transition-colors hover:bg-neutral-50/70', isSelected && 'bg-neutral-50', className)} {...props}>
+    return (<tr className={cn('transition-colors hover:bg-neutral-50', isSelected && 'bg-brand-50', className)} {...props}>
       {children}
     </tr>);
 };
 export const TableHead = ({ className, children, ...props }) => {
-    return (<th className={cn('px-4 py-3 font-medium select-none', className)} {...props}>
+    return (<th className={cn('px-5 py-3.5 select-none first:rounded-tl-2xl last:rounded-tr-2xl', className)} {...props}>
       {children}
     </th>);
 };
 export const TableCell = ({ className, children, ...props }) => {
-    return (<td className={cn('px-4 py-3 text-neutral-800 align-middle', className)} {...props}>
+    return (<td className={cn('px-5 py-4 text-neutral-900 align-middle', className)} {...props}>
       {children}
     </td>);
 };
 export const TableEmptyState = ({ title = 'No records found', description = 'There is currently no data matching your criteria.', icon, action, }) => {
     return (<div className="flex flex-col items-center justify-center p-10 text-center">
-      <div className="w-10 h-10 rounded-lg bg-neutral-100 text-neutral-400 flex items-center justify-center mb-2.5">
+      <div className="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-2.5">
         {icon || <Database className="w-5 h-5"/>}
       </div>
       <h4 className="text-sm font-semibold text-neutral-900">{title}</h4>

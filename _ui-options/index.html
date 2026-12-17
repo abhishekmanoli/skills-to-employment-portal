@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkillBridge – theme options</title>
+<style>
+:root{--bg:#fafafa;--fg:#171717;--ac:#2563eb;--on:#fff;--card:#fff;--bd:#e5e5e5;--r:10px;--font:Inter,system-ui,sans-serif;--mut:.7}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.5;transition:background .25s,color .25s}
+.picker{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 6vw;background:#111;color:#fff;font:13px system-ui}
+.picker button{border:1px solid #444;background:#222;color:#fff;border-radius:99px;padding:6px 13px;cursor:pointer;display:flex;gap:7px;align-items:center;font:inherit}
+.picker button.on{border-color:#fff;background:#333}.picker i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #fff4}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;border-bottom:1px solid var(--bd)}
+.logo{font-weight:700;display:flex;gap:10px;align-items:center}.logo i{width:30px;height:30px;border-radius:var(--r);background:var(--ac);display:inline-block}
+nav a{margin-left:20px;font-size:14px;color:inherit;text-decoration:none;opacity:var(--mut)}
+.btn{display:inline-block;padding:11px 20px;border-radius:var(--r);background:var(--ac);color:var(--on);font-weight:600;text-decoration:none;font-size:14px}
+nav a.btn{color:var(--on);opacity:1}.btn.o{background:transparent;color:var(--fg);border:1px solid var(--bd);margin-left:10px}
+.hero{padding:9vh 6vw 6vh;max-width:920px}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin-bottom:16px;letter-spacing:-.02em}
+.hero p{font-size:18px;opacity:var(--mut);margin-bottom:28px;max-width:580px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:0 6vw 5vh}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:22px}.card b{display:block;margin-bottom:6px}.card span{font-size:14px;opacity:var(--mut)}
+.bar{height:8px;border-radius:99px;background:var(--bd);margin-top:14px;overflow:hidden}.bar u{display:block;height:100%;width:72%;background:var(--ac)}
+.tag{display:inline-block;margin-top:12px;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--ac);color:var(--on)}
+footer{padding:0 6vw 8vh;font-size:13px;opacity:.6}
+</style>
+<div class="picker" id="p"><b>Theme:</b></div>
+<nav><div class="logo"><i></i>SkillBridge</div><div><a>How it works</a><a>Students</a><a>Employers</a><a class="btn">Sign in</a></div></nav>
+<section class="hero"><h1>Turn your skills into a career.</h1><p>Verified skills, honest gap analysis and jobs that match — one portal for students, employers and admins.</p><a class="btn">Get started</a><a class="btn o">Browse jobs</a></section>
+<section class="grid"><div class="card"><b>Skill assessments</b><span>Earn verified badges through short quizzes.</span><br><span class="tag">Verified</span></div><div class="card"><b>Gap analysis</b><span>See exactly which skills a job needs.</span><div class="bar"><u></u></div></div><div class="card"><b>Ranked candidates</b><span>Employers shortlist by match score.</span><br><span class="tag">92% match</span></div></section>
+<footer id="n"></footer>
+<script>
+const S="Inter,system-ui,sans-serif";
+const T=[
+["1 Clean light","#fafafa","#171717","#2563eb","#fff","#fff","#e5e5e5","10px",S],
+["2 Dark indigo","#0b1020","#e8ecf8","#6366f1","#fff","#141b34","#243055","14px",S],
+["3 Warm orange","#fff8f0","#2a1f17","#ea580c","#fff","#fff","#f1dcc7","22px","Georgia,serif"],
+["4 Forest green","#f3f8f4","#12261a","#15803d","#fff","#fff","#cfe3d4","12px",S],
+["5 Midnight cyan","#06141a","#e0f7fb","#06b6d4","#032027","#0c222b","#16424f","16px",S],
+["6 Rose","#fff5f7","#3a1220","#e11d48","#fff","#fff","#f7d0da","18px",S],
+["7 Purple soft","#f6f3ff","#1e1537","#7c3aed","#fff","#fff","#ddd3f7","20px",S],
+["8 Mono black","#ffffff","#000000","#000000","#fff","#fff","#000000","0px","'Courier New',monospace"],
+["9 Sand & navy","#f5efe6","#14213d","#14213d","#fff","#fffaf2","#dccfb8","6px","Georgia,serif"],
+["10 Sunset dark","#1a1020","#fbeaf0","#f97316","#1a1020","#26172e","#43294d","16px",S]];
+const p=document.getElementById('p'),r=document.documentElement.style;
+function set(i){const t=T[i];['bg','fg','ac','on','card','bd','r','font'].forEach((k,j)=>r.setProperty('--'+k,t[j+1]));
+ [...p.querySelectorAll('button')].forEach((b,j)=>b.classList.toggle('on',j==i));
+ document.getElementById('n').textContent='Showing: '+t[0]+' — tell me the number to apply it to the real app.';location.hash=i+1}
+T.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML='<i style="background:'+t[3]+'"></i>'+t[0];b.onclick=()=>set(i);p.append(b)});
+set((parseInt(location.hash.slice(1))||1)-1);
+</script></html>

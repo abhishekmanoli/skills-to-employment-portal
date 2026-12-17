@@ -28,7 +28,7 @@ export const Dropdown = ({ trigger, items, align = 'right', className, menuClass
         {trigger}
       </div>
 
-      {isOpen && (<div className={cn('absolute z-50 mt-1.5 min-w-[190px] rounded-lg bg-white p-1 shadow-card border border-neutral-200 focus:outline-none animate-in fade-in zoom-in-95 duration-100', align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left', menuClassName)}>
+      {isOpen && (<div className={cn('absolute z-50 mt-1.5 min-w-[210px] rounded-2xl bg-white p-1.5 shadow-elevated ring-1 ring-black/5 focus:outline-none animate-in fade-in zoom-in-95 duration-100', align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left', menuClassName)}>
           {items.map((item, index) => {
                 if (item.divider) {
                     return <div key={`divider-${index}`} className="my-1 border-t border-neutral-100"/>;
@@ -38,7 +38,7 @@ export const Dropdown = ({ trigger, items, align = 'right', className, menuClass
                             item.onClick?.();
                             setIsOpen(false);
                         }
-                    }} className={cn('w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors text-left', item.danger
+                    }} className={cn('w-full flex items-center justify-between px-3 py-2 text-xs font-medium rounded-xl transition-colors text-left', item.danger
                         ? 'text-status-error hover:bg-red-50'
                         : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900', item.disabled && 'opacity-40 cursor-not-allowed hover:bg-transparent')}>
                 <div className="flex items-center gap-2 truncate">

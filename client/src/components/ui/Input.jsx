@@ -1,5 +1,6 @@
 import React, { forwardRef, useState } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { SelectMenu } from './SelectMenu';
 import { cn } from '../../utils/cn';
 export const Input = forwardRef(({ className, type = 'text', label, helperText, error, leftIcon, rightIcon, id, disabled, required, containerClassName, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState(false);
@@ -68,16 +69,13 @@ export const Select = forwardRef(({ className, label, options, helperText, error
             </span>
           </label>)}
 
-        <select id={selectId} ref={ref} disabled={disabled} className={cn('w-full bg-white text-neutral-900 text-xs sm:text-sm rounded-lg border transition-colors duration-150', 'focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 h-9 py-1.5 px-3 appearance-none', 'bg-[url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%23737373%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E")] bg-[length:1.2rem_1.2rem] bg-[right_0.6rem_center] bg-no-repeat pr-8', error
-            ? 'border-status-error focus:border-status-error focus:ring-status-error'
-            : 'border-neutral-200 hover:border-neutral-300', disabled && 'bg-neutral-50 text-neutral-400 cursor-not-allowed border-neutral-200', className)} {...props}>
-          {placeholder && (<option value="" disabled>
-              {placeholder}
-            </option>)}
+        <SelectMenu id={selectId} disabled={disabled} placeholder={placeholder} className={cn('w-full bg-white text-neutral-900 text-xs sm:text-sm rounded-full border h-9 py-1.5 px-3.5', error
+            ? 'border-status-error'
+            : 'border-neutral-200 hover:border-neutral-300', disabled && 'bg-neutral-50 text-neutral-400 border-neutral-200', className)} {...props}>
           {options.map((opt) => (<option key={opt.value} value={opt.value} disabled={opt.disabled}>
               {opt.label}
             </option>))}
-        </select>
+        </SelectMenu>
 
         {error ? (<div className="flex items-center gap-1.5 text-xs text-status-error mt-0.5">
             <AlertCircle className="w-3 h-3 flex-shrink-0"/>

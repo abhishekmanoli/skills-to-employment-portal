@@ -4,26 +4,36 @@
 
 @layer base {
   :root {
-    --background: 250 250 250;
+    --background: 255 248 243;
     --surface: 255 255 255;
     --border: 229 229 229;
     --primary-text: 23 23 23;
     --secondary-text: 115 115 115;
     --muted-text: 163 163 163;
-    --primary-accent: 37 99 235;
+    --primary-accent: 240 90 40;
+  }
+
+  /* Compact UI scale: every Tailwind rem size follows this base. */
+  html {
+    font-size: 14px;
   }
 
   body {
-    background-color: #FAFAFA;
+    background-color: #FFF3EA;
+    background-image:
+      radial-gradient(60% 45% at 100% 0%, rgba(255,122,26,.22) 0%, transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgba(255,171,64,.22) 0%, transparent 70%),
+      linear-gradient(180deg, #FFF8F3 0%, #FFEBDC 100%);
+    background-attachment: fixed;
     color: #171717;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     color: #171717;
     letter-spacing: -0.015em;
     font-weight: 600;
@@ -96,3 +106,256 @@
 }
 
 
+
+/* ---- Warm gradient system (blurred orbs, grain) ---- */
+@layer components {
+  .glow-hero { position: relative; isolation: isolate; }
+  .glow-hero::before, .glow-hero::after {
+    content: ''; position: absolute; z-index: -1; border-radius: 9999px; filter: blur(55px); pointer-events: none;
+  }
+  @media (min-width: 1024px) { .glow-hero::before { right: -60px; top: -60px; } .glow-hero::after { left: -100px; } }
+  .glow-hero::before { width: 520px; height: 520px; right: -220px; top: -140px;
+    background: radial-gradient(circle at 40% 40%, #FF4D00 0%, #FF6A00 35%, rgba(255,106,0,.6) 55%, transparent 72%); opacity: .75; }
+  .glow-hero::after { width: 380px; height: 380px; left: -200px; top: 300px;
+    background: radial-gradient(circle at 50% 50%, #FF7A1A 0%, #FF9A2E 40%, rgba(255,154,46,.55) 58%, transparent 72%); opacity: .7; }
+  .gradient-orange {
+    background: radial-gradient(120% 140% at 15% 20%, #FF4D12 0%, transparent 55%),
+                radial-gradient(90% 120% at 95% 90%, #FFC83A 0%, transparent 55%),
+                linear-gradient(135deg, #FF5A1F, #FF8A1E);
+  }
+  .gradient-dark {
+    background: radial-gradient(70% 60% at 25% 105%, #F97316 0%, rgba(249,115,22,.55) 40%, transparent 70%),
+                radial-gradient(40% 50% at 70% 110%, #FDBA74 0%, transparent 70%), #0a0a0a;
+  }
+  .grain::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay; border-radius: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .text-gradient-orange { background: linear-gradient(90deg, #F05A28, #FF9A2E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+
+/* Featured stat tile: orange gradient with white content (dashboards) */
+.stat-featured { color: #fff; box-shadow: 0 12px 24px -12px rgba(240,90,40,.55); }
+.stat-featured span, .stat-featured p, .stat-featured h3 { color: #fff !important; }
+.stat-featured svg { background: rgba(255,255,255,.22) !important; color: #fff !important; }
+.stat-featured [class*="bg-"][class*="rounded"] { background-color: rgba(255,255,255,.22); }
+
+/* Brief orange pulse on the section a nav link jumps to */
+@keyframes flash-ring { 0% { box-shadow: 0 0 0 0 rgba(240,90,40,.55); } 100% { box-shadow: 0 0 0 22px rgba(240,90,40,0); } }
+.flash-highlight { animation: flash-ring 1.2s ease-out 1; outline: 2px solid rgba(240,90,40,.6); outline-offset: 4px; border-radius: 1.25rem; }
+
+/* Soft diagonal peach shapes behind the app (like the reference dashboards) */
+
+/* Portal scroller: slim scrollbar kept inside the rounded box (no arrow buttons, clear of the corners) */
+/* Firefox only: Chrome/Edge ignore ::-webkit-scrollbar styling when these standard properties are set */
+@supports not selector(::-webkit-scrollbar) { .app-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; } }
+.app-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.app-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.app-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 28px; }
+.app-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+.app-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,160,90,.8); background-clip: padding-box; }
+
+/* =========================================================================
+   Portal "orange glass" theme: dark warm base, blurred orange light, frosted cards.
+   Scoped to .portal-glass so public / auth pages keep the light theme.
+   ========================================================================= */
+
+.portal-backdrop {
+  background:
+    /* thin light seams between the stripes */
+    repeating-linear-gradient(90deg, rgba(255,236,222,.28) 0 1px, transparent 1px calc(100% / 9)),
+    /* alternate stripes catch more light, centre stripes brightest */
+    repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 calc(100% / 9), rgba(0,0,0,.10) calc(100% / 9) calc(200% / 9)),
+    radial-gradient(60% 60% at 50% 50%, rgba(255,214,184,.32) 0%, transparent 70%),
+    /* dark pool in the centre, as in the reference */
+    radial-gradient(34% 26% at 50% 50%, rgba(70,18,4,.75) 0%, transparent 100%),
+    /* each stripe: light peach top, burnt-orange middle, glowing orange, peach-white bottom */
+    linear-gradient(180deg, #FFE8D8 0%, #FFC198 14%, #FF8A3D 30%, #B8420F 44%, #4F1605 54%, #8A2E0B 63%, #E8641F 76%, #FFB07A 90%, #FFE4D0 100%);
+}
+
+.portal-glass { color: #FFF3EA; }
+.portal-glass .bg-white { background-color: rgba(255,255,255,.07); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.portal-glass .bg-neutral-50, .portal-glass [class*="bg-neutral-50/"] { background-color: rgba(255,255,255,.05); }
+.portal-glass .bg-neutral-100, .portal-glass [class*="bg-neutral-100/"] { background-color: rgba(255,255,255,.09); }
+.portal-glass .bg-neutral-900 { background-color: #FFF3EA; color: #1a0d06; }
+.portal-glass .shadow-card, .portal-glass .shadow-subtle, .portal-glass .shadow-elevated { box-shadow: inset 0 0 0 1px rgba(255,255,255,.13), 0 12px 32px -12px rgba(0,0,0,.55); }
+.portal-glass [class*="hover:bg-"]:hover { background-color: rgba(255,255,255,.13); }
+
+.portal-glass .text-neutral-900, .portal-glass .text-neutral-800, .portal-glass .text-neutral-700 { color: #FFF3EA; }
+.portal-glass .text-neutral-600 { color: rgba(255,243,234,.78); }
+.portal-glass .text-neutral-500 { color: rgba(255,243,234,.62); }
+.portal-glass .text-neutral-400, .portal-glass .text-neutral-300 { color: rgba(255,243,234,.46); }
+.portal-glass .text-brand-700 { color: #FFB27A; }
+.portal-glass .bg-brand-50, .portal-glass [class*="bg-brand-50/"] { background-color: rgba(255,122,26,.2); }
+.portal-glass .bg-brand-100 { background-color: rgba(255,122,26,.3); }
+
+.portal-glass .border-neutral-100, .portal-glass .border-neutral-200, .portal-glass .border-neutral-300,
+.portal-glass [class*="border-neutral-200/"], .portal-glass [class*="border-brand-100"] { border-color: rgba(255,255,255,.13); }
+.portal-glass [class*="divide-"] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255,255,255,.1); }
+
+.portal-glass input, .portal-glass textarea, .portal-glass select { background-color: rgba(255,255,255,.07); color: #FFF3EA; border-color: rgba(255,255,255,.15); }
+.portal-glass input::placeholder, .portal-glass textarea::placeholder { color: rgba(255,243,234,.45); }
+
+/* status colours, tuned for dark glass */
+.portal-glass .bg-green-50 { background-color: rgba(34,197,94,.16); } .portal-glass .text-green-700, .portal-glass .text-green-600 { color: #86efac; } .portal-glass .border-green-200 { border-color: rgba(34,197,94,.35); }
+.portal-glass .bg-amber-50 { background-color: rgba(251,191,36,.15); } .portal-glass .text-amber-700, .portal-glass .text-amber-900 { color: #fcd34d; } .portal-glass .border-amber-200 { border-color: rgba(251,191,36,.35); }
+.portal-glass .bg-red-50 { background-color: rgba(248,113,113,.16); } .portal-glass .text-red-700 { color: #fca5a5; } .portal-glass .border-red-200 { border-color: rgba(248,113,113,.35); }
+.portal-glass .bg-orange-50 { background-color: rgba(255,122,26,.18); } .portal-glass .text-orange-700 { color: #FFB27A; } .portal-glass .border-orange-200 { border-color: rgba(255,122,26,.4); }
+
+/* featured tile keeps its solid orange gradient and white text */
+.portal-glass .stat-featured { backdrop-filter: none; }
+
+/* active sidebar item stays readable over the bright glow */
+.portal-glass a[aria-current="page"] { background-color: rgba(255,255,255,.2); color: #fff; }
+.portal-glass a[aria-current="page"] > span:first-child { color: #fff !important; }
+
+/* Sidebar: bolder icons and labels, brighter against the glow */
+.portal-glass aside a { font-weight: 600; }
+.portal-glass aside a > span:first-child { color: rgba(255,243,234,.95); }
+.portal-glass aside a svg { stroke-width: 2.4; }
+.portal-glass aside .font-semibold, .portal-glass aside .font-medium { font-weight: 600; }
+
+/* Sidebar: big, bold icons and labels */
+.portal-glass aside a { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.portal-glass aside a svg { width: 22px !important; height: 22px !important; stroke-width: 2.6; }
+
+/* Flow backdrop: faint horizontal scan lines + slow drift */
+.flow-lines { background: repeating-linear-gradient(180deg, transparent 0 calc(11.11vh - 1px), rgba(255,255,255,.07) calc(11.11vh - 1px) 11.11vh); }
+.flow-drift { animation: flow-drift 22s ease-in-out infinite alternate; }
+@keyframes flow-drift { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
+@media (prefers-reduced-motion: reduce) { .flow-drift { animation: none; } }
+
+/* Sidebar rail: smooth, deep frosted glass so the backdrop streak blends softly instead of banding */
+.portal-glass aside .bg-white {
+  background: linear-gradient(180deg, rgba(22,10,5,.78), rgba(14,6,3,.86));
+  backdrop-filter: blur(34px) saturate(1.25);
+  -webkit-backdrop-filter: blur(34px) saturate(1.25);
+}
+
+/* Buttons: dark smoked glass so they stand out on the orange backdrop */
+.portal-glass button.bg-brand-600, .portal-glass button.bg-neutral-900, .portal-glass button.bg-neutral-100,
+.portal-glass a.bg-brand-600, .portal-glass a.bg-neutral-900 {
+  background: linear-gradient(180deg, rgba(34,17,9,.92), rgba(10,5,2,.94));
+  color: #fff;
+  border-color: rgba(255,255,255,.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 16px -6px rgba(0,0,0,.6);
+  backdrop-filter: none;
+}
+.portal-glass button.bg-brand-600:hover, .portal-glass button.bg-neutral-900:hover, .portal-glass button.bg-neutral-100:hover,
+.portal-glass a.bg-brand-600:hover, .portal-glass a.bg-neutral-900:hover { background: linear-gradient(180deg, rgba(56,28,14,.95), rgba(22,10,5,.96)); }
+
+/* Liquid glass cards (iOS-style): strong blur + saturation, specular rim light, soft inner glow */
+.portal-glass main .bg-white:not(.stat-featured) {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.05) 42%, rgba(255,255,255,.04) 60%, rgba(255,255,255,.2) 100%),
+    linear-gradient(rgba(24,8,3,.34), rgba(24,8,3,.34));
+  backdrop-filter: blur(60px) saturate(1.7);
+  -webkit-backdrop-filter: blur(60px) saturate(1.7);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.6),
+    inset 0 -1px 1px rgba(255,255,255,.16),
+    inset 1px 0 1px rgba(255,255,255,.18),
+    inset 0 0 26px rgba(255,255,255,.07),
+    0 20px 40px -18px rgba(0,0,0,.55);
+  border-color: rgba(255,255,255,.18);
+}
+
+/* Hover states: keep text light on glass (Tailwind's hover:text-neutral-900 would turn it near-black) */
+.portal-glass [class*="hover:text-neutral-"]:hover,
+.portal-glass .group:hover [class*="group-hover:text-neutral-"] { color: #fff !important; }
+.portal-glass aside a:not([aria-current="page"]):hover { background-color: rgba(255,255,255,.16); }
+
+
+/* =========================================================================
+   LIGHT FROSTED GLASS (current portal look): white-tinted glass with dark text over the bright orange artwork.
+   Declared last so it overrides the earlier dark-glass rules above.
+   ========================================================================= */
+.portal-glass { color: #2B1408; }
+
+.portal-glass .text-neutral-900, .portal-glass .text-neutral-800, .portal-glass .text-neutral-700 { color: #2B1408; }
+.portal-glass .text-neutral-600 { color: rgba(43,20,8,.84); }
+.portal-glass .text-neutral-500 { color: rgba(43,20,8,.72); }
+.portal-glass .text-neutral-400, .portal-glass .text-neutral-300 { color: rgba(43,20,8,.56); }
+.portal-glass .text-brand-700, .portal-glass .text-brand-600 { color: #B8420F; }
+.portal-glass .stat-featured, .portal-glass .stat-featured * { color: #fff; }
+
+.portal-glass .bg-neutral-50, .portal-glass [class*="bg-neutral-50/"], .portal-glass .bg-neutral-100, .portal-glass [class*="bg-neutral-100/"] { background-color: rgba(255,255,255,.45); }
+.portal-glass .bg-neutral-900 { background-color: #2B1408; color: #fff; }
+.portal-glass .bg-brand-50, .portal-glass [class*="bg-brand-50/"] { background-color: rgba(255,122,26,.18); }
+.portal-glass [class*="hover:bg-"]:hover { background-color: rgba(255,255,255,.6); }
+
+.portal-glass .border-neutral-100, .portal-glass .border-neutral-200, .portal-glass .border-neutral-300,
+.portal-glass [class*="border-neutral-200/"], .portal-glass [class*="border-brand-100"] { border-color: rgba(255,255,255,.7); }
+.portal-glass [class*="divide-"] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(120,60,20,.14); }
+
+.portal-glass input, .portal-glass textarea, .portal-glass select { background-color: rgba(255,255,255,.65); color: #2B1408; border-color: rgba(255,255,255,.85); }
+.portal-glass input::placeholder, .portal-glass textarea::placeholder { color: rgba(43,20,8,.55); }
+
+.portal-glass .bg-green-50 { background-color: rgba(34,197,94,.2); } .portal-glass .text-green-700, .portal-glass .text-green-600 { color: #166534; } .portal-glass .border-green-200 { border-color: rgba(22,101,52,.35); }
+.portal-glass .bg-amber-50 { background-color: rgba(251,191,36,.28); } .portal-glass .text-amber-700, .portal-glass .text-amber-900 { color: #8A3B07; } .portal-glass .border-amber-200 { border-color: rgba(180,83,9,.4); }
+.portal-glass .bg-red-50 { background-color: rgba(248,113,113,.22); } .portal-glass .text-red-700 { color: #B91C1C; } .portal-glass .border-red-200 { border-color: rgba(185,28,28,.35); }
+.portal-glass .bg-orange-50 { background-color: rgba(255,122,26,.22); } .portal-glass .text-orange-700 { color: #B8420F; } .portal-glass .border-orange-200 { border-color: rgba(184,66,15,.4); }
+
+/* cards, tables and panels: milky frosted glass */
+.portal-glass main .bg-white:not(.stat-featured) {
+  background: linear-gradient(135deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.5) 55%, rgba(255,255,255,.66) 100%);
+  backdrop-filter: blur(30px) saturate(1.4);
+  -webkit-backdrop-filter: blur(30px) saturate(1.4);
+  box-shadow: inset 0 1.5px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.4), 0 16px 32px -18px rgba(140,60,10,.4);
+  border-color: rgba(255,255,255,.75);
+}
+
+/* sidebar rail: whiter frosted glass, dark text */
+.portal-glass aside .bg-white {
+  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.25));
+  backdrop-filter: blur(34px) saturate(1.4);
+  -webkit-backdrop-filter: blur(34px) saturate(1.4);
+}
+.portal-glass aside a > span:first-child { color: #2B1408; }
+.portal-glass aside a:not([aria-current="page"]):hover { background-color: rgba(255,255,255,.65); }
+.portal-glass a[aria-current="page"] { background-color: rgba(255,255,255,.92); color: #B8420F; }
+.portal-glass a[aria-current="page"] > span:first-child { color: #E8470C !important; }
+
+/* hover text stays dark on the light glass */
+.portal-glass [class*="hover:text-neutral-"]:hover,
+.portal-glass .group:hover [class*="group-hover:text-neutral-"] { color: #2B1408 !important; }
+
+/* No outline borders around the sidebar rail or the main frame */
+.portal-glass aside > div, .portal-glass aside > div:hover { box-shadow: none; border: 0; }
+
+/* Neutral badges and chips stay visible on the light glass (white-on-white otherwise) */
+.portal-glass span.inline-flex.bg-neutral-100.border-neutral-200 { background-color: rgba(43,20,8,.07); border-color: rgba(43,20,8,.22); color: #2B1408; }
+.portal-glass span.inline-flex.bg-white.border-neutral-200 { background-color: rgba(255,255,255,.8); border-color: rgba(43,20,8,.2); }
+
+/* Sidebar text on light glass: one consistent theme colour set */
+.portal-glass aside a:not([aria-current="page"]) { color: #2B1408; }
+.portal-glass aside a:not([aria-current="page"]):hover { background-color: rgba(255,255,255,.5); }
+.portal-glass aside .uppercase { color: rgba(43,20,8,.62); font-weight: 700; letter-spacing: .08em; }
+.portal-glass aside a span.rounded-full { background-color: rgba(255,255,255,.8); color: #2B1408; border: 1px solid rgba(43,20,8,.15); font-weight: 700; }
+.portal-glass aside a[aria-current="page"] span.rounded-full { background-color: #B8420F; color: #fff; border-color: transparent; }
+.portal-glass aside .truncate { color: inherit; }
+
+/* Landing / public pages inherit the portal glass theme; keep the gradient headline legible on the artwork */
+.portal-glass .text-gradient-orange { background: linear-gradient(90deg, #9A3408 0%, #C2410C 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* =========================================================================
+   Home page "ember" design: near-black canvas, CSS-only orange glows (no image), dark glass
+   ========================================================================= */
+.peach-bg {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(55% 50% at 100% 0%, rgba(255,128,48,.55) 0%, rgba(255,160,90,.22) 45%, transparent 75%),
+    radial-gradient(50% 46% at 0% 100%, rgba(255,150,70,.5) 0%, rgba(255,190,130,.2) 48%, transparent 76%),
+    radial-gradient(40% 36% at 50% 50%, rgba(255,255,255,.55) 0%, transparent 80%),
+    linear-gradient(160deg, #FFF8F1 0%, #FFEBDB 55%, #FFE0C8 100%);
+}
+.glass-light { background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.56)); backdrop-filter: blur(26px) saturate(1.4); -webkit-backdrop-filter: blur(26px) saturate(1.4); box-shadow: inset 0 1.5px 1px rgba(255,255,255,.95), 0 22px 44px -24px rgba(150,70,15,.4); border: 1px solid rgba(255,255,255,.8); }
+.text-ember { background: linear-gradient(90deg, #D9400A 0%, #F26A1B 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
+.btn-ember { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.9rem; border-radius: 999px; font-weight: 800; font-size: 1.05rem; color: #fff; background: linear-gradient(90deg, #FF6A1F, #FFA53D); box-shadow: 0 14px 34px -12px rgba(255,106,31,.8), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .2s, box-shadow .2s; }
+.btn-ember:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -10px rgba(255,106,31,.9), inset 0 1px 0 rgba(255,255,255,.4); }
+.btn-ghost-dark { display: inline-flex; align-items: center; justify-content: center; padding: .95rem 1.9rem; border-radius: 999px; font-weight: 800; font-size: 1.05rem; color: #2B1408; background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(43,20,8,.16); transition: background .2s; }
+.btn-ghost-dark:hover { background: #fff; }
+
+/* Badges inside the orange featured stat tile: clean translucent white pill, no grey/green outline */
+.stat-featured span.inline-flex { background-color: rgba(255,255,255,.28) !important; border-color: rgba(255,255,255,.55) !important; color: #fff !important; }
+.stat-featured .bg-neutral-100 { background-color: rgba(255,255,255,.3); }
