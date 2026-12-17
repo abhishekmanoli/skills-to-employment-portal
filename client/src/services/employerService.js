@@ -27,7 +27,7 @@ export const employerService = {
   updateProfile(partial) {
     const updated = { ...this.getProfile(), ...partial };
     cache(updated);
-    const { verified, ...body } = partial;
+    const { verified: _verified, ...body } = partial;
     sync(api('/employers/me', { method: 'PUT', body }), cache);
     return updated;
   },

@@ -6,6 +6,7 @@ import { AppLayout } from '../components/layout/AppLayout';
 import { useAuth } from '../context/AuthContext';
 import { studentService } from '../services/studentService';
 import { applicationService } from '../services/applicationService';
+import { DevPersonaToolbar } from '../components/common/DevPersonaToolbar';
 export const StudentLayout = ({ children, pageTitle = 'Student Portal', }) => {
     const { currentUser, logout } = useAuth();
     const navigate = useNavigate();
@@ -94,5 +95,6 @@ export const StudentLayout = ({ children, pageTitle = 'Student Portal', }) => {
         }}>
         {children}
       </AppLayout>
+      <DevPersonaToolbar currentRole="student"/>
     </>);
 };

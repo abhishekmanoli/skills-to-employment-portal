@@ -32,6 +32,7 @@ r.get('/bootstrap', requireAuth, misc.bootstrap);
 r.get('/profile/me', student, profile.getMe);
 r.put('/profile/me', student, profile.updateMe);
 r.post('/profile/me/resume', student, profile.uploadResume);
+r.get('/profile/me/resume', student, profile.getMyResume);
 r.put('/profile/me/saved-jobs/:jobId', student, profile.toggleSavedJob);
 
 // Free trainings (FR3)
@@ -60,6 +61,7 @@ r.get('/match/:vacancyId/learning', student, match.getLearningPlan);
 // Referrals (FR6)
 r.post('/referrals', student, referral.apply);
 r.get('/referrals/me', student, referral.mine);
+r.get('/referrals/:id/resume', requireAuth, requireRole('employer', 'admin'), referral.getApplicantResume);
 r.patch('/referrals/:id/status', requireAuth, requireRole('employer', 'admin'), referral.updateStatus);
 r.get('/employer/applicants', requireAuth, requireRole('employer', 'admin'), referral.applicants);
 

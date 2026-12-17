@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { RefreshCw, Pin, Download, Loader2, Eye } from 'lucide-react';
 import { adminApi } from '../../services/adminService';
 import { useToast } from '../../components/ui/Toast';
@@ -21,7 +21,7 @@ export const LearningAdminPage = () => {
   const [editing, setEditing] = useState(null);
   const [preview, setPreview] = useState(null);
 
-  const categories = cats.data || [];
+  const categories = useMemo(() => cats.data || [], [cats.data]);
   const total = categories.reduce((a, c) => a + c.topicCount, 0);
   const covered = categories.reduce((a, c) => a + c.topicsWithVideos, 0);
 

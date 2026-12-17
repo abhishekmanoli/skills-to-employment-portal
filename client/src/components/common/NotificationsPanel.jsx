@@ -41,7 +41,7 @@ export const NotificationsPanel = ({ open, onClose }) => {
       </div>
       <div className="max-h-96 overflow-y-auto">
         {items.length === 0 ? (
-          <div className="p-6 text-center text-xs text-neutral-500"><Bell className="w-5 h-5 mx-auto mb-2 text-neutral-300" />You're all caught up.</div>
+          <div className="p-6 text-center text-xs text-neutral-500"><Bell className="w-5 h-5 mx-auto mb-2 text-neutral-300" />You&rsquo;re all caught up.</div>
         ) : (
           items.map((n) => (
             <button

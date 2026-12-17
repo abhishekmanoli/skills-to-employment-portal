@@ -102,23 +102,39 @@ const updateTopic = asyncHandler(async (req, res) => {
 
 /**
  * POST /api/learning/categories/:slug/fetch-videos (admin)
- * Starts fetching videos for every topic in the category that has none yet.
- * Runs in the background (202) — the page polls the category counts.
+ * Starts fetching videos for topics in the category that have none yet.
+ * Uses Vercel `waitUntil` and bounded batch sizing in serverless environments
+ * so execution completes cleanly within serverless limits.
  */
 const running = new Set();
 const fetchCategoryVideos = asyncHandler(async (req, res) => {
   const slug = String(req.params.slug);
-  const pending = await LearningTopic.find({ categorySlug: slug, 'videos.0': { $exists: false } });
-  if (!running.has(slug) && pending.length) {
-    running.add(slug);
-    (async () => {
+  const isServerless = Boolean(process.env.VERCEL);
+  const maxBatch = isServerless ? Math.min(Math.max(Number(req.query.limit) || 5, 1), 10) : 500;
+  const pending = await LearningTopic.find({ categorySlug: slug, 'videos.0': { $exists: false } }).limit(maxBatch);
+
+  if (pending.length && (isServerless || !running.has(slug))) {
+    if (!isServerless) running.add(slug);
+    const work = (async () => {
       for (const t of pending) {
         await fetchAndStoreVideos(t, { force: true });
-        await new Promise((r) => setTimeout(r, 900));
+        await new Promise((r) => setTimeout(r, isServerless ? 250 : 900));
       }
-    })().finally(() => running.delete(slug));
+    })().finally(() => {
+      if (!isServerless) running.delete(slug);
+    });
+
+    if (isServerless) {
+      try {
+        const { waitUntil } = require('@vercel/functions');
+        waitUntil(work);
+      } catch {
+        await work;
+      }
+    }
   }
-  res.status(202).json({ queued: pending.length, running: running.has(slug) });
+
+  res.status(202).json({ queued: pending.length, running: !isServerless && running.has(slug) });
 });
 
 module.exports = { categories, topics, topic, updateTopic, fetchAndStoreVideos, fetchCategoryVideos };

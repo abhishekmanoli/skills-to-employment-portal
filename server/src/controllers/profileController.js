@@ -1,21 +1,20 @@
-const path = require('path');
-const fs = require('fs');
 const multer = require('multer');
 const { Types } = require('mongoose');
 const { Profile, Vacancy, SKILL_CATEGORIES } = require('../models');
 const { HttpError, asyncHandler, clean, isObjectId } = require('../utils/http');
 const { calculateCompletion } = require('../services/profileService');
+const {
+  MAX_RESUME_BYTES,
+  isValidPdfBuffer,
+  uploadResumeFile,
+  openResumeStream,
+  deleteResumeFile,
+} = require('../services/resumeStorageService');
 
-const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-
-/** FR2 / UC2 / TC08: PDF only, max 2 MB */
+/** FR2 / UC2 / TC08: PDF only (magic bytes + MIME + extension), max 2 MB, memory storage */
 const resumeUpload = multer({
-  storage: multer.diskStorage({
-    destination: UPLOAD_DIR,
-    filename: (req, _file, cb) => cb(null, `resume_${req.user._id}_${Date.now()}.pdf`),
-  }),
-  limits: { fileSize: 2 * 1024 * 1024 },
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_RESUME_BYTES },
   fileFilter: (_req, file, cb) => {
     if (file.mimetype !== 'application/pdf' || !/\.pdf$/i.test(file.originalname)) {
       return cb(new HttpError(400, 'Upload a PDF under 2 MB.'));
@@ -94,15 +93,47 @@ const updateMe = asyncHandler(async (req, res) => {
 const uploadResume = [
   (req, res, next) => resumeUpload(req, res, (err) => (err ? next(err) : next())),
   asyncHandler(async (req, res) => {
-    if (!req.file) throw new HttpError(400, 'Upload a PDF under 2 MB.');
+    if (!req.file || !req.file.buffer) throw new HttpError(400, 'Upload a PDF under 2 MB.');
+    if (!isValidPdfBuffer(req.file.buffer)) {
+      throw new HttpError(400, 'Invalid PDF file. Upload a valid PDF under 2 MB.');
+    }
     const profile = await getOwnProfile(req.user);
+    const previousUrl = profile.resumeUrl;
+    const uploaded = await uploadResumeFile({ userId: req.user._id, buffer: req.file.buffer });
+
     profile.resumeName = req.file.originalname.replace(/[^\w.\- ]/g, '_');
-    profile.resumeUrl = `/uploads/${req.file.filename}`;
+    profile.resumeUrl = uploaded.url;
     profile.profileCompletion = calculateCompletion(profile);
     await profile.save();
+
+    if (previousUrl && previousUrl !== uploaded.url) {
+      await deleteResumeFile(previousUrl);
+    }
     res.json(profile);
   }),
 ];
+
+/** Helper to stream a stored resume securely with private cache headers. */
+async function sendProfileResume(profile, res) {
+  if (!profile?.resumeUrl) throw new HttpError(404, 'No resume has been uploaded.');
+  const { stream, contentType, size } = await openResumeStream(profile.resumeUrl);
+  const safeName = (profile.resumeName || 'resume.pdf').replace(/["\r\n]/g, '_');
+  res.setHeader('Content-Type', contentType || 'application/pdf');
+  res.setHeader('Content-Disposition', `inline; filename="${safeName}"`);
+  res.setHeader('Cache-Control', 'private, no-store');
+  if (size) res.setHeader('Content-Length', String(size));
+  stream.on('error', (err) => {
+    if (!res.headersSent) res.status(500).json({ message: 'Could not read resume.' });
+    else res.destroy(err);
+  });
+  stream.pipe(res);
+}
+
+/** GET /api/profile/me/resume — authenticated student access to own resume */
+const getMyResume = asyncHandler(async (req, res) => {
+  const profile = await getOwnProfile(req.user);
+  await sendProfileResume(profile, res);
+});
 
 /** PUT /api/profile/me/saved-jobs/:jobId — toggles a bookmark */
 const toggleSavedJob = asyncHandler(async (req, res) => {
@@ -117,4 +148,4 @@ const toggleSavedJob = asyncHandler(async (req, res) => {
   res.json({ saved: idx < 0, savedJobIds: profile.savedJobIds.map(String) });
 });
 
-module.exports = { getMe, updateMe, uploadResume, toggleSavedJob, getOwnProfile };
+module.exports = { getMe, updateMe, uploadResume, getMyResume, sendProfileResume, toggleSavedJob, getOwnProfile };

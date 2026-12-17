@@ -21,7 +21,8 @@ let seekerToken, employerToken, adminToken, vacancy, unverified;
 const login = async (email) => (await request(app).post('/api/auth/login').send({ email, password: PW })).body.token;
 
 before(async () => {
-  const uri = process.env.MONGO_URI.replace(/\/skillbridge(\?|$)/, '/skillbridge_test$1');
+  const uri = process.env.MONGO_URI.replace(/\/[^/?]+(\?|$)/, '/skillbridge_test$1');
+  assert.ok(/\/skillbridge_test(\?|$)/.test(uri), 'Tests must run against the isolated skillbridge_test database');
   await connectDB(uri);
   await mongoose.connection.db.dropDatabase();
   await Promise.all(Object.values(M).filter((m) => m?.syncIndexes).map((m) => m.syncIndexes()));
@@ -159,4 +160,58 @@ test('Admin analytics returns chart data and is admin-only', async () => {
   assert.equal(res.body.referralsByStatus.length, 6);
   assert.equal(res.body.signupsByMonth.length, 6);
   assert.ok(Array.isArray(res.body.topDemandedSkills));
+});
+
+test('Resume upload validates PDF magic bytes and enforces authenticated retrieval', async () => {
+  // Fake PDF without %PDF- magic bytes is rejected
+  const fakePdf = Buffer.from('NOT-A-PDF-HEADER');
+  await request(app)
+    .post('/api/profile/me/resume')
+    .set('Authorization', `Bearer ${seekerToken}`)
+    .attach('resume', fakePdf, { filename: 'fake.pdf', contentType: 'application/pdf' })
+    .expect(400);
+
+  // Valid PDF uploads, saves resumeUrl, and streams only to authorized users
+  const validPdf = Buffer.from('%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n');
+  const up = await request(app)
+    .post('/api/profile/me/resume')
+    .set('Authorization', `Bearer ${seekerToken}`)
+    .attach('resume', validPdf, { filename: 'resume.pdf', contentType: 'application/pdf' })
+    .expect(200);
+  assert.equal(up.body.resumeName, 'resume.pdf');
+  assert.ok(up.body.resumeUrl);
+
+  // Public unauthenticated static access is disabled
+  await request(app).get(up.body.resumeUrl).expect(404);
+  await request(app).get('/api/profile/me/resume').expect(401);
+
+  // Authenticated student reads own resume
+  const mine = await request(app)
+    .get('/api/profile/me/resume')
+    .set('Authorization', `Bearer ${seekerToken}`)
+    .expect(200);
+  assert.match(mine.headers['content-type'], /application\/pdf/);
+  assert.equal(Buffer.compare(mine.body, validPdf), 0);
+
+  // Owning employer reads applicant resume; seeker cannot use employer route
+  const ref = await M.Referral.findOne({ vacancyId: vacancy._id });
+  await request(app).get(`/api/referrals/${ref._id}/resume`).set('Authorization', `Bearer ${seekerToken}`).expect(403);
+  const empRes = await request(app)
+    .get(`/api/referrals/${ref._id}/resume`)
+    .set('Authorization', `Bearer ${employerToken}`)
+    .expect(200);
+  assert.equal(Buffer.compare(empRes.body, validPdf), 0);
+
+  // Clean up test resume file
+  const { deleteResumeFile } = require('../src/services/resumeStorageService');
+  await deleteResumeFile(up.body.resumeUrl);
+});
+
+test('Serverless adapter exports Express app cleanly', async () => {
+  const serverlessApp = require('../api/index');
+  assert.equal(typeof serverlessApp, 'function');
+  const root = await request(serverlessApp).get('/').expect(200);
+  assert.equal(root.body.status, 'ok');
+  const health = await request(serverlessApp).get('/api/health').expect(200);
+  assert.equal(health.body.status, 'ok');
 });

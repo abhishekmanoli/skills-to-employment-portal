@@ -1,8 +1,8 @@
-const { Referral, Vacancy, Employer, REFERRAL_STATUSES } = require('../models');
+const { Referral, Vacancy, Employer, Profile, REFERRAL_STATUSES } = require('../models');
 const { HttpError, asyncHandler, clean, clientId, isObjectId } = require('../utils/http');
 const { computeMatch } = require('../services/matchService');
 const { notify } = require('../services/notificationService');
-const { getOwnProfile } = require('./profileController');
+const { getOwnProfile, sendProfileResume } = require('./profileController');
 
 /** Shape matching the React `Application` type. */
 const toApplication = (r) => {
@@ -125,4 +125,21 @@ const updateStatus = asyncHandler(async (req, res) => {
   res.json(toApplication(r));
 });
 
-module.exports = { apply, mine, applicants, updateStatus, toApplication };
+/** GET /api/referrals/:id/resume — authenticated employer (vacancy owner) or admin */
+const getApplicantResume = asyncHandler(async (req, res) => {
+  if (!isObjectId(req.params.id)) throw new HttpError(400, 'Invalid referral id.');
+  const r = await Referral.findById(req.params.id);
+  if (!r) throw new HttpError(404, 'Referral not found.');
+
+  if (req.user.role === 'employer') {
+    const emp = await Employer.findOne({ userId: req.user._id }).select('_id').lean();
+    if (!emp || String(emp._id) !== String(r.employerId)) {
+      throw new HttpError(403, 'You do not have permission to view this resume.');
+    }
+  }
+
+  const profile = await Profile.findById(r.profileId);
+  await sendProfileResume(profile, res);
+});
+
+module.exports = { apply, mine, applicants, updateStatus, getApplicantResume, toApplication };

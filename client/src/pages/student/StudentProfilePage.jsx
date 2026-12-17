@@ -2,6 +2,7 @@ import { ImageOrInitials } from '../../components/common/ImageOrInitials';
 import React, { useState } from 'react';
 import { Save, Plus, Trash2, Upload, GraduationCap, FileText, Award, ExternalLink, Code2, Sparkles, } from 'lucide-react';
 import { studentService } from '../../services/studentService';
+import { openAuthenticatedFile } from '../../services/api';
 import { ResumeScanner } from '../../components/common/ResumeScanner';
 import { useToast } from '../../components/ui/Toast';
 import { Button } from '../../components/ui/Button';
@@ -329,9 +330,14 @@ export const StudentProfilePage = () => {
                     <p className="text-[10px] text-neutral-400">Linked to job applications</p>
                   </div>
                 </div>
-                <Badge variant="success" size="xs">
-                  Active
-                </Badge>
+                <div className="flex items-center gap-2">
+                  {profile.resumeUrl && (<Button variant="secondary" size="xs" onClick={() => openAuthenticatedFile('/profile/me/resume').catch((err) => error(err.message || 'Could not open resume.'))}>
+                      View PDF
+                    </Button>)}
+                  <Badge variant="success" size="xs">
+                    Active
+                  </Badge>
+                </div>
               </div>)}
           </CardContent>
         </Card>)}

@@ -42,7 +42,7 @@ export const RegisterPage = () => {
                 navigate('/employer/dashboard');
         }
         catch (err) {
-            error('Registration failed.');
+            error(err.message || 'Registration failed.');
         }
         finally {
             setIsLoading(false);
