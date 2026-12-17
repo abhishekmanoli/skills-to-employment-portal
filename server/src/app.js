@@ -11,7 +11,12 @@ function createApp() {
   app.disable('x-powered-by');
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   const origins = (process.env.CLIENT_ORIGIN || 'http://localhost:3000').split(',').map((s) => s.trim());
-  app.use(cors({ origin: (origin, cb) => cb(null, !origin || origins.includes(origin) || /localhost|127\.0\.0\.1/.test(origin)), credentials: true }));
+  // Behind nginx: use the real client IP (needed for per-user rate limiting).
+  app.set('trust proxy', 1);
+  // Local dev origins are only trusted outside production, and the match is anchored
+  // so look-alike hosts such as http://localhost.evil.com are rejected.
+  const isLocalDev = (origin) => process.env.NODE_ENV !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  app.use(cors({ origin: (origin, cb) => cb(null, !origin || origins.includes(origin) || isLocalDev(origin)), credentials: true }));
   app.use(express.json({ limit: '1mb' }));
   app.use(mongoSanitize);
   if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));

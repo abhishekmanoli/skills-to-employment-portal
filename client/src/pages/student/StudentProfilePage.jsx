@@ -99,9 +99,9 @@ export const StudentProfilePage = () => {
     };
     return (<div className="space-y-6 pb-12">
       {/* Profile Header Card */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <ImageOrInitials src={profile.avatar} name={profile.fullName} className="w-14 h-14 rounded-xl"/>
+          <ImageOrInitials src={profile.avatar} name={profile.fullName} className="w-14 h-14 rounded-2xl"/>
 
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, ShieldCheck, Briefcase, PlayCircle, FileCheck, GraduationCap, MapPin } from 'lucide-react';
+import { LayoutDashboard, Users, ShieldCheck, Handshake, PlayCircle, FileCheck, GraduationCap, MapPin } from 'lucide-react';
 import { adminApi } from '../services/adminService';
 import { AppLayout } from '../components/layout/AppLayout';
 import { useAuth } from '../context/AuthContext';
@@ -34,7 +34,7 @@ export const AdminLayout = ({ children, pageTitle = 'System Administration' }) =
     {
       title: 'Verification',
       items: [
-        { id: 'vacancies', label: 'Vacancy Verification', path: '/admin/vacancies', icon: icon(Briefcase), badge: pending.vacancies || undefined, badgeVariant: 'warning' },
+        { id: 'vacancies', label: 'Vacancy Verification', path: '/admin/vacancies', icon: icon(Handshake), badge: pending.vacancies || undefined, badgeVariant: 'warning' },
         { id: 'employers', label: 'Employers & NGOs', path: '/admin/employers', icon: icon(ShieldCheck), badge: pending.employers || undefined, badgeVariant: 'warning' },
       ],
     },

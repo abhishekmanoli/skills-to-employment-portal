@@ -50,7 +50,7 @@ export const SkillAssessmentPage = () => {
     };
     return (<div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle space-y-1">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card space-y-1">
         <h2 className="text-xl font-semibold text-neutral-900">
           Skill Assessments & Verification
         </h2>

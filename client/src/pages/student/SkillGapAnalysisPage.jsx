@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, XCircle, ArrowRight, } from 'lucide-react';
@@ -34,7 +35,7 @@ export const SkillGapAnalysisPage = () => {
     };
     return (<div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-xl font-semibold text-neutral-900">
             Skill Gap Diagnostic
@@ -49,11 +50,11 @@ export const SkillGapAnalysisPage = () => {
           <label className="text-xs font-medium text-neutral-700 block mb-1">
             Target Job Vacancy
           </label>
-          <select value={selectedJobId} onChange={(e) => setSelectedJobId(e.target.value)} className="w-full bg-white border border-neutral-200 rounded-lg p-2 text-xs font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
+          <SelectMenu value={selectedJobId} onChange={(e) => setSelectedJobId(e.target.value)} className="w-full bg-white border border-neutral-200 rounded-lg p-2 text-xs font-medium text-neutral-900 focus:outline-none focus:border-neutral-900">
             {jobs.map((job) => (<option key={job.id} value={job.id}>
                 {job.title} – {job.companyName}
               </option>))}
-          </select>
+          </SelectMenu>
         </div>
       </div>
 

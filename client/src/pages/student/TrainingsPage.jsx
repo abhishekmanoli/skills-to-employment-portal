@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useMemo, useState } from 'react';
 import { GraduationCap, MapPin, Clock, ExternalLink, CheckCircle2, Loader2 } from 'lucide-react';
 import { trainingService } from '../../services/trainingService';
@@ -59,21 +60,21 @@ export const TrainingsPage = () => {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle space-y-3">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card space-y-3">
         <div>
           <h2 className="text-xl font-semibold text-neutral-900">Free Training</h2>
           <p className="text-xs sm:text-sm text-neutral-500">Government, NGO and open courses — every course here costs ₹0.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <select className={select} value={skill} onChange={(e) => setSkill(e.target.value)}>
+          <SelectMenu className={select} value={skill} onChange={(e) => setSkill(e.target.value)}>
             <option value="">All skills</option>
             {allSkills.map((s) => <option key={s}>{s}</option>)}
-          </select>
-          <select className={select} value={mode} onChange={(e) => setMode(e.target.value)}>
+          </SelectMenu>
+          <SelectMenu className={select} value={mode} onChange={(e) => setMode(e.target.value)}>
             <option value="">Online & offline</option>
             <option value="online">Online</option>
             <option value="offline">Offline (in person)</option>
-          </select>
+          </SelectMenu>
           <input className={select} placeholder="Location (e.g. Belagavi)" value={location} onChange={(e) => setLocation(e.target.value)} />
           {(skill || mode || location) && (
             <Button variant="ghost" size="sm" onClick={() => { setSkill(''); setMode(''); setLocation(''); }}>Clear filters</Button>
@@ -82,13 +83,13 @@ export const TrainingsPage = () => {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-xl border border-neutral-200 p-8 text-center text-sm text-neutral-500">No free courses match these filters. Try clearing them.</div>
+        <div className="bg-white rounded-2xl border border-neutral-200 p-8 text-center text-sm text-neutral-500">No free courses match these filters. Try clearing them.</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((t) => {
             const e = enrollmentFor(t.id);
             return (
-              <div key={t.id} className="bg-white rounded-xl border border-neutral-200 p-4 flex flex-col gap-3">
+              <div key={t.id} className="bg-white rounded-2xl border border-neutral-200 p-4 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-semibold text-neutral-900">{t.title}</h3>

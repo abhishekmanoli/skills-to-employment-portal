@@ -110,7 +110,7 @@ export const LearningAdminPage = () => {
         <Loading />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <aside className="lg:col-span-4 bg-white rounded-xl border border-neutral-200 p-2 max-h-[75vh] overflow-y-auto">
+          <aside className="lg:col-span-4 bg-white rounded-2xl border border-neutral-200 p-2 max-h-[75vh] overflow-y-auto">
             {categories.map((c) => {
               const pct = Math.round((c.topicsWithVideos / c.topicCount) * 100);
               return (
@@ -124,14 +124,14 @@ export const LearningAdminPage = () => {
                     <span className="text-neutral-500 flex-shrink-0">{c.topicsWithVideos}/{c.topicCount}</span>
                   </div>
                   <div className="h-1 rounded-full bg-neutral-200 overflow-hidden">
-                    <div className="h-full rounded-full bg-[#257de0]" style={{ width: `${pct}%` }} />
+                    <div className="h-full rounded-full bg-brand-600" style={{ width: `${pct}%` }} />
                   </div>
                 </button>
               );
             })}
           </aside>
 
-          <section className="lg:col-span-8 bg-white rounded-xl border border-neutral-200">
+          <section className="lg:col-span-8 bg-white rounded-2xl border border-neutral-200">
             <div className="p-4 border-b border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-semibold text-neutral-900">{activeCat?.category}</h3>

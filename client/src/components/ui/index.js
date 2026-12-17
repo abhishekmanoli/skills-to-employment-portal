@@ -9,3 +9,4 @@ export * from './Alert';
 export * from './Toast';
 export * from './Tabs';
 export * from './Avatar';
+export * from './SelectMenu';

@@ -18,7 +18,7 @@ export const CompanyProfilePage = () => {
     };
     return (<div className="space-y-6 pb-12 w-full">
       {/* Header */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <ImageOrInitials src={profile.logo} name={profile.companyName} className="w-12 h-12 rounded-lg"/>
           <div>

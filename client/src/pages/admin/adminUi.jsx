@@ -1,11 +1,12 @@
 /** Small building blocks shared by the admin pages. */
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useState } from 'react';
 import { Search, Loader2 } from 'lucide-react';
 import { Modal } from '../../components/ui/Modal';
 import { Button } from '../../components/ui/Button';
 
 export const PageHeader = ({ title, description, actions }) => (
-  <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+  <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
     <div>
       <h2 className="text-xl font-semibold text-neutral-900">{title}</h2>
       {description && <p className="text-xs sm:text-sm text-neutral-500 mt-0.5 max-w-2xl">{description}</p>}
@@ -21,17 +22,17 @@ export const SearchBox = ({ value, onChange, placeholder = 'Search…' }) => (
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-neutral-200 bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10"
+      className="w-full pl-9 pr-3 py-2 text-sm rounded-full border border-transparent shadow-card bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30"
     />
   </div>
 );
 
 export const FilterSelect = ({ value, onChange, options }) => (
-  <select value={value} onChange={(e) => onChange(e.target.value)} className="text-sm rounded-lg border border-neutral-200 px-3 py-2 bg-white">
+  <SelectMenu value={value} onChange={(e) => onChange(e.target.value)} className="text-sm rounded-lg border border-neutral-200 px-3 py-2 bg-white">
     {options.map((o) => (
       <option key={o.value} value={o.value}>{o.label}</option>
     ))}
-  </select>
+  </SelectMenu>
 );
 
 export const Loading = () => (

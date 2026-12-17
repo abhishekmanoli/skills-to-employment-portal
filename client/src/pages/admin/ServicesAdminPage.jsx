@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useState } from 'react';
 import { Plus, Pencil, MapPin } from 'lucide-react';
 import { adminApi } from '../../services/adminService';
@@ -78,7 +79,7 @@ export const ServicesAdminPage = () => {
         <SearchBox value={q} onChange={setQ} placeholder="Search name, city, address" />
       </div>
 
-      <div className="bg-white rounded-xl border border-neutral-200 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-x-auto">
         {loading ? (
           <Loading />
         ) : rows.length === 0 ? (
@@ -92,7 +93,7 @@ export const ServicesAdminPage = () => {
                 <TableHead>Address</TableHead>
                 <TableHead>Contact</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="whitespace-nowrap">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -113,7 +114,7 @@ export const ServicesAdminPage = () => {
                   <TableCell className="text-xs">{s.address}<br /><span className="text-neutral-500">{s.city}</span></TableCell>
                   <TableCell className="text-xs">{s.phone || '—'}<br /><span className="text-neutral-500">{s.hours}</span></TableCell>
                   <TableCell>{s.active === false ? <Badge variant="default">Inactive</Badge> : <Badge variant="success">On map</Badge>}</TableCell>
-                  <TableCell className="text-right whitespace-nowrap space-x-1.5">
+                  <TableCell className="whitespace-nowrap space-x-1.5">
                     <Button size="xs" variant="ghost" leftIcon={<Pencil className="w-3 h-3" />} onClick={() => edit(s)}>Edit</Button>
                     {s.active === false ? (
                       <Button size="xs" variant="secondary" onClick={() => setActive(s, true).catch(() => {})}>Reactivate</Button>
@@ -134,7 +135,7 @@ export const ServicesAdminPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Field label="Name *"><input className={inputCls} value={form.name} onChange={set('name')} /></Field>
               <Field label="Type">
-                <select className={inputCls} value={form.type} onChange={set('type')}>{Object.entries(TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+                <SelectMenu className={inputCls} value={form.type} onChange={set('type')}>{Object.entries(TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</SelectMenu>
               </Field>
             </div>
             <Field label="Description"><textarea rows={2} className={inputCls} value={form.description || ''} onChange={set('description')} /></Field>

@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useState } from 'react';
 import { Search, } from 'lucide-react';
 import { applicationService } from '../../services/applicationService';
@@ -36,7 +37,7 @@ export const CandidateManagementPage = () => {
     });
     return (<div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-white rounded-xl p-5 sm:p-6 border border-neutral-200 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold text-neutral-900">
             Candidate Pipeline
@@ -48,14 +49,14 @@ export const CandidateManagementPage = () => {
       </div>
 
       {/* Filter and Search Controls */}
-      <div className="bg-white p-3 rounded-lg border border-neutral-200 shadow-subtle flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-white p-3 rounded-lg shadow-card flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative w-full sm:w-72">
           <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2"/>
           <input type="text" placeholder="Search candidate or job role..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full bg-neutral-50 border border-neutral-200 rounded-md pl-9 pr-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-neutral-900 focus:bg-white"/>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
+          <SelectMenu value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
             <option value="All">All Statuses ({applications.length})</option>
             <option value="Applied">Applied</option>
             <option value="Under Review">Under Review</option>
@@ -63,13 +64,13 @@ export const CandidateManagementPage = () => {
             <option value="Interview Scheduled">Interview Scheduled</option>
             <option value="Selected">Selected</option>
             <option value="Rejected">Rejected</option>
-          </select>
+          </SelectMenu>
 
-          <select value={minMatchScore} onChange={(e) => setMinMatchScore(Number(e.target.value))} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
+          <SelectMenu value={minMatchScore} onChange={(e) => setMinMatchScore(Number(e.target.value))} className="bg-white border border-neutral-200 rounded-md px-2.5 py-1.5 text-xs text-neutral-700 focus:outline-none">
             <option value={0}>All Scores</option>
             <option value={80}>Top Tier (80%+)</option>
             <option value={90}>Exceptional (90%+)</option>
-          </select>
+          </SelectMenu>
         </div>
       </div>
 

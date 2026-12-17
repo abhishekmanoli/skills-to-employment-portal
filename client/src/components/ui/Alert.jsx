@@ -3,13 +3,13 @@ import { AlertCircle, CheckCircle2, AlertTriangle, Info, X } from 'lucide-react'
 import { cn } from '../../utils/cn';
 export const Alert = ({ className, variant = 'info', title, onClose, children, ...props }) => {
     const icons = {
-        info: <Info className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"/>,
+        info: <Info className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5"/>,
         success: <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5"/>,
         warning: <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"/>,
         error: <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5"/>,
     };
     const variants = {
-        info: 'bg-blue-50/60 border-blue-200/80 text-blue-900',
+        info: 'bg-orange-50/60 border-orange-200/80 text-orange-900',
         success: 'bg-green-50/60 border-green-200/80 text-green-900',
         warning: 'bg-amber-50/60 border-amber-200/80 text-amber-900',
         error: 'bg-red-50/60 border-red-200/80 text-red-900',

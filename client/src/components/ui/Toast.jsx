@@ -25,7 +25,7 @@ export const ToastProvider = ({ children }) => {
         success: <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5"/>,
         error: <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5"/>,
         warning: <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"/>,
-        info: <Info className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"/>,
+        info: <Info className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5"/>,
     };
     return (<ToastContext.Provider value={{ toast, success, error, warning, info, removeToast }}>
       {children}

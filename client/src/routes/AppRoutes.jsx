@@ -3,7 +3,6 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 // Public Layout & Pages
 import { PublicLayout } from '../layouts/PublicLayout';
 import { LandingPage } from '../pages/public/LandingPage';
-import { DesignSystemShowcase } from '../pages/DesignSystemShowcase';
 // Auth Pages
 import { LoginPage } from '../pages/auth/LoginPage';
 import { RegisterPage } from '../pages/auth/RegisterPage';
@@ -52,7 +51,6 @@ export const AppRoutes = () => {
       <Route path="/" element={<PublicLayout>
             <LandingPage />
           </PublicLayout>}/>
-      <Route path="/design-system" element={<DesignSystemShowcase />}/>
 
       {/* Auth Pages */}
       <Route path="/login" element={<LoginPage />}/>

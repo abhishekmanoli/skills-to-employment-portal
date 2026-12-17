@@ -1,3 +1,4 @@
+import { SelectMenu } from '@/components/ui/SelectMenu';
 import React, { useState } from 'react';
 import { adminApi, REFERRAL_STATUSES, fmtDate } from '../../services/adminService';
 import { useToast } from '../../components/ui/Toast';
@@ -54,7 +55,7 @@ export const ReferralsPage = () => {
         <SearchBox value={q} onChange={setQ} placeholder="Search seeker, job or organisation" />
       </div>
 
-      <div className="bg-white rounded-xl border border-neutral-200 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-x-auto">
         {loading ? (
           <Loading />
         ) : rows.length === 0 ? (
@@ -68,7 +69,7 @@ export const ReferralsPage = () => {
                 <TableHead>Match</TableHead>
                 <TableHead>Applied</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right"></TableHead>
+                <TableHead className="whitespace-nowrap"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -85,7 +86,7 @@ export const ReferralsPage = () => {
                   <TableCell className="text-xs font-semibold">{r.matchScore}%</TableCell>
                   <TableCell className="text-xs">{fmtDate(r.appliedAt)}</TableCell>
                   <TableCell><Badge variant={VARIANT[r.status]}>{r.status}</Badge></TableCell>
-                  <TableCell className="text-right"><Button size="xs" variant="ghost" onClick={() => openRow(r)}>Details</Button></TableCell>
+                  <TableCell className="whitespace-nowrap"><Button size="xs" variant="ghost" onClick={() => openRow(r)}>Details</Button></TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -114,9 +115,9 @@ export const ReferralsPage = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-neutral-100">
               <Field label="Change status">
-                <select value={newStatus} onChange={(e) => setNewStatus(e.target.value)} className={inputCls}>
+                <SelectMenu value={newStatus} onChange={(e) => setNewStatus(e.target.value)} className={inputCls}>
                   {REFERRAL_STATUSES.map((s) => <option key={s}>{s}</option>)}
-                </select>
+                </SelectMenu>
               </Field>
               <Field label="Note (optional)">
                 <input value={note} onChange={(e) => setNote(e.target.value)} className={inputCls} placeholder="Reason for the change" />

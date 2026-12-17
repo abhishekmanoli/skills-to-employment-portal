@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Briefcase, Users, Building2, } from 'lucide-react';
+import { LayoutDashboard, Handshake, Users, Building2, } from 'lucide-react';
 import { AppLayout } from '../components/layout/AppLayout';
 import { useAuth } from '../context/AuthContext';
 import { employerService } from '../services/employerService';
@@ -26,7 +26,7 @@ export const EmployerLayout = ({ children, pageTitle = 'Employer Workspace', }) 
                     id: 'jobs',
                     label: 'Job Vacancies',
                     path: '/employer/jobs',
-                    icon: <Briefcase className="w-4 h-4"/>,
+                    icon: <Handshake className="w-4 h-4"/>,
                     badge: activeJobs.length,
                     badgeVariant: 'default',
                 },
